@@ -1,0 +1,4 @@
+# dsh-memory bundle patch：保持空数组。注入路径（loader.create）不需要 insert——
+# 插件自带 insert 会与注入 entry 撞 duplicate loader entry id（实测：insert id
+# 与包名相同 → 整个插件 failed）。官方 bundles 装配如需 insert，id 必须与包名错开。
+[]
