@@ -11,7 +11,7 @@ WorkBuddy Harness (DSH) 的长期事实台账 + 3D 星图可视化面板。把�
 
 ## 数据
 
-- 事实库：`D:\WorkBuddy\.dsh-memory\data\facts.jsonl`（可用 `DSH_MEMORY_DIR` 覆盖）
+- 事实库：`profiles/desktop/node_modules/dsh-memory/data/facts.jsonl`（包内 data；可用 `DSH_MEMORY_DIR` 覆盖）
 - 手写原则/坑：`PRINCIPLES.md`、`MEMORY.md`（不进 facts）
 - 索引与镜像：`INDEX.md`、`facts/`（由 `consolidate` / `mirror` 生成）
 
