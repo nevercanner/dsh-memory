@@ -1,0 +1,36 @@
+# 已知坑（开工前读）
+
+> 2026-12-09 重建。以下按主题归纳；逐条原始事实在 data/facts.jsonl。
+
+## dsh 升级 / 安装器
+- dsh 升级（如 0.2.2-rc.5）时安装器会**清空 D:\\deepseek**：D:\\deepseek\\plugins 下的插件源码、D:\deepseek\.dsh-memory 记忆目录会一起丢。插件源码放 D:\\dsh-plugins 才安全。
+- 升级后必须检查：profile package.json 的 link 目标是否还活着、cordis.patch.yml 的 insert 项有没有被删、node_modules junction 是否悬空。
+
+## profile patch（cordis.patch.yml）
+- patch 是「应用后」的文件：条目没了不会自己回来。dsh-selfmem 失效的直接原因就是升级时 insert 项被删、源码恢复后没人加回（2026-12-09 已修，L313）。
+- 手动往 patch 追加条目必须防「YAML 双顶层值」和「duplicate loader entry id」——同 id 出现两次会让整个 plugin tree 加载失败。写 patch 用注入器的 writePatch 逻辑（去重、幂等）。
+- 注入器卸载插件时会误写 `id: xxx disabled: true`，连带禁用 profile 里合法的同名插件——卸载后要检查 patch 残留。
+
+## 注入器（dsh-super-injector）
+- registry.json 只登记注入路径；官方 bundles 路径（package.json dsh.profile.bundles + patch insert）才是重启后仍存活的路径。判断「活不活」看 fiber state，别只看 registry。
+- dev_inject_plugin 对已 active 的插件报「已激活运行，跳过注入」；热重载 dev_reload_package 可验证前后 fiber 状态。
+- Windows 上 task-ledger 的 skill/scripts/progress 无扩展名，spawn 直接 ENOENT——需复制 bin/ledger-windows-amd64.exe 为 progress.exe（repair-task-ledger-win.mjs，幂等）。
+
+## gh / GitHub 凭据
+- gh CLI 不读 `~/.gitconfig` 的 proxy（那只对 git 有效）：gh 要走代理必须设 `HTTPS_PROXY=http://127.0.0.1:31181`（HTTP_PROXY 同）。设了代理后 gh api / gh release 全部正常——keyring token 没失效，`gh auth status` 的 "token in keyring is invalid" 是误报；gh 直连 github.com 会超时（104.244.x.x 不通）。
+- `gh release view` 不在 git 仓库目录里跑时要加 `--repo owner/repo`。
+- git push 走 `~/.gitconfig` 代理 + credential helper（gh git-credential），正常；注意 dsh-memory 仓库默认分支是 master 不是 main。
+
+## 记忆系统
+- AGENTS.md 引用的 D:\\deepseek\\.dsh-memory 与插件 mem_* 工具曾随升级一起消失；2026-12-09 已重建（PRINCIPLES.md/MEMORY.md + dsh-memory 插件）。
+- 会话存档在 D:\\dsh-plugins\\.dsh-archive\\（context_snapshot 可读），复盘日志在 ~/.dsh/super-injector/dsh-selfmem.log——记忆丢了这两处还能捞。
+
+## 用户画像（提炼自复盘事实）
+- 用户是网络安全/漏洞挖掘纯新手，自称完全靠助手；要可直接执行的具体步骤，不要抽象建议。
+- 已在补天完成实名注册并通过白帽考核；本地有白盒审计项目（D:\openclaw-data\agents\shar…）。
+- 有可用代理可访问 GitHub 等外网；Windows 环境，桌面目录 D:\\桌面\\。
+- 期望助手直接代劳或给出可执行步骤；交付要完整可执行，细节缺失用占位符补全。
+
+## 2026-12-10 已知坑（重启事故复盘）
+- `profiles/desktop/cordis.patch.yml` 曾被外部写入砸成 41 行残本（丢 provider=maas、llm-pi-ai providers、insert 块）→ 重启报 `no adapter registered for provider "maas"`；已按 `cordis.patch.yml.bak.yml` 重建为 392 行。**验收必须用严格 YAML（uniqueKeys:true，yaml 包）**，PyYAML 默认放过重复键（agnes 模型 maxTokens 写了两遍就是这样漏检的）。
+- dsh-memory 同时挂在注入器 registry 与 patch insert → 重启后双加载，第二次 apply 报 `tool "nebula" is already registered`，其 webServer effect 随 fiber 失败被 dispose（API 404）。已删 registry 条目，只留 patch insert 单一来源；改完必须再重启一次才生效。

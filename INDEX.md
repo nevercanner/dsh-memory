@@ -1,0 +1,868 @@
+# 记忆索引（consolidate 自动生成，勿手改）
+
+> 共 833 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
+
+## 2026-11-23（4 条）
+- [1] ~/.dsh/AGENTS.md 会在文件加载后发生变化；出现更新提醒时，应以提（dsh-selfmem.log）
+- [2] 修改 ~/.dsh/AGENTS.md 时，按行号提取的内容可能不完整；本次读取（dsh-selfmem.log）
+- [3] 替换文件内容前，先重新读取当前文件的完整原文并按精确字节确认关键文本；若 old（dsh-selfmem.log）
+- [4] 执行维护仓库的发布任务时，只有在自检通过后，才依次完成 conventional（dsh-selfmem.log）
+
+## 2026-11-24（24 条）
+- [5] dsh-selfmem 插件目录 D:/deepseek/plugins/dsh（dsh-selfmem.log）
+- [6] profile 中的插件以符号链接挂载（如 dsh-selfmem -> /d/（dsh-selfmem.log）
+- [7] steer 投递验证：accepted=true 后 2 秒内 seq 从 95（dsh-selfmem.log）
+- [8] diagnose_delivery 工具走 staging 挂载（不进 sche（dsh-selfmem.log）
+- [9] 验证 steer 类投递是否真正生效时，不要只看 accepted=true，要（dsh-selfmem.log）
+- [10] 用户的 dsh 项目使用 staging→promote 的后侧插件挂载流程（d（dsh-selfmem.log）
+- [11] 调度器打分采用硬规则分离设计：免费优先于付费由 scheduler 单独执行，不（dsh-selfmem.log）
+- [12] 技能库路径：staging=D:\deepseek\.dsh-memory\sk（dsh-selfmem.log）
+- [13] @dsh-external/dsh-stream-index-guard 插件（dsh-selfmem.log）
+- [14] 用户项目中的 `ctx.waterfall` 是调用侧 API，签名 `wate（dsh-selfmem.log）
+- [15] 工具 schema 必须显式声明 `type: 'object'` 与 `add（dsh-selfmem.log）
+- [16] LLM 评审出现「输出无法解析」的真实原因是 maxTokens(1200) 截（dsh-selfmem.log）
+- [17] 流超时修复需注意两点：计时器 `unref()` 会让 Node 直接退出导致超（dsh-selfmem.log）
+- [18] 用户偏好先跑低风险验证：在真实评审可能卡死时，选择先只跑 `channel=me（dsh-selfmem.log）
+- [19] 用户偏好分步验证、风险可控的执行方式（如先跑单通道 channel=memory（dsh-selfmem.log）
+- [20] 在 dsh 插件中，调用侧 waterfall 签名为 waterfall(sc（dsh-selfmem.log）
+- [21] 错误写法 ctx.waterfall('llm/stream', async (（dsh-selfmem.log）
+- [22] ctx.on 本身返回 disposer 已具 effect 语义，再用 ctx（dsh-selfmem.log）
+- [23] 工具 schema 必须显式声明：parameters 需为 value sch（dsh-selfmem.log）
+- [24] 用户的插件项目位于 D:\桌面\建个新插件，目标是自动选择模型、免费渠道优先，并（dsh-selfmem.log）
+- [25] 用户明确要求 minimax-cn 排在模型列表第一位，因为已购买 5 小时额度（dsh-selfmem.log）
+- [26] 用户要求插件真正实现模型切换，并能在当前模型因凭据缺失、登录过期、网络故障、限流（dsh-selfmem.log）
+- [27] 插件模型选择 UI 需要动态维护并自动屏蔽暂时失效的模型。（dsh-selfmem.log）
+- [28] DSH 插件监听事件应使用 ctx.on(eventName, (payload（dsh-selfmem.log）
+
+## 2026-11-25（1 条）
+- [29] 用户偏好极简回复，曾连续要求仅回复单词“ok”。（dsh-selfmem.log）
+
+## 2026-11-26（6 条）
+- [30] 用户启动「超级实验」：授权用其电脑全部资源做出可交付的东西并在平台变现，目标是至（dsh-selfmem.log）
+- [31] 项目为双会话协作：本会话名「工程手B」负责执行/流水线/验收与交付打包，另一会话（dsh-selfmem.log）
+- [32] 浏览器窗口归 ALPHA-落地手独占，工程手B 不得操作浏览器，以免两个会话抢同（dsh-selfmem.log）
+- [33] 文件交付统一走文叔叔（wss.ink）游客上传：免登录、实测19.47MB可下载（dsh-selfmem.log）
+- [34] 已定取舍：今日只主推「简历诊断」一个 SKU（9.9/19.9/29.9 三档）（dsh-selfmem.log）
+- [35] 用户要求回复时只输出单个词“ok”。（dsh-selfmem.log）
+
+## 2026-11-27（12 条）
+- [36] dsh-selfmem 无 client 声明时跳过 client 属预期（dsh-selfmem.log）
+- [37] pack 的 visible 不变疑似 restrict layer 叠加、di（dsh-selfmem.log）
+- [38] Web版workbuddy插件缺品牌替换补丁，导致上游扫到品牌返回400。（dsh-selfmem.log）
+- [39] 用户偏好直接定位根因并继续推进，少停留在归责和解释。（dsh-selfmem.log）
+- [40] 用户希望关闭不用的工具以节省 token，但保留工具本/清单记录每个工具用途，方（dsh-selfmem.log）
+- [41] 用户环境中 D:\研报变现路径研究\ 整棵目录树对 ops 文件工具拒绝写入，而（dsh-selfmem.log）
+- [42] WorkBuddy upstream HTTP 400/code 11128 的（dsh-selfmem.log）
+- [43] 修补 C:\Users\HUAWEI\.dsh\profiles\web\nod（dsh-selfmem.log）
+- [44] 用户希望工具包可管理：记录用途，按需开关，用完可关闭。（dsh-selfmem.log）
+- [45] workbuddy 400/code11128：web 插件缺少 desktop（dsh-selfmem.log）
+- [46] 用户希望建立工具本，记录工具用途，按需开启/关闭以省 token（dsh-selfmem.log）
+- [47] workbuddy 400/code11128：web 插件缺品牌替换补丁，de（dsh-selfmem.log）
+
+## 2026-11-28（139 条）
+- [48] 用户希望按需启停工具并记录用途，以省 token。（dsh-selfmem.log）
+- [49] workbuddy 400/11128 因品牌重复被拦截；web 插件缺替换补丁（dsh-selfmem.log）
+- [50] 用户希望闲置工具默认关闭以节省 token，同时维护“工具本”记录每个工具的用途（dsh-selfmem.log）
+- [51] D:\研报变现路径研究\ 整棵目录树对 ops 文件工具拒绝写入，而 D:\de（dsh-selfmem.log）
+- [52] workbuddy 上游 400/code 11128 的根因是请求体扫描竞品品（dsh-selfmem.log）
+- [53] 用户希望关闭不用工具省token，并保留工具本记录用途以便重开。（dsh-selfmem.log）
+- [54] 在 Windows 的 DevSidecar 插件环境中，通过 junction（dsh-selfmem.log）
+- [55] 卸载 @dsh-external/dsh-task-ledger 时曾误写 id（dsh-selfmem.log）
+- [56] dsh-vendor-bypass 的用途是让厂商 API 直连、不经过 Dev（dsh-selfmem.log）
+- [57] 已卸载插件 @dsh-external/dsh-owbridge 后仍保留 id（dsh-selfmem.log）
+- [58] 在 DevSidecar/DeepSeek 插件环境中，dsh-vendor-b（dsh-selfmem.log）
+- [59] 卸载 @dsh-external/dsh-task-ledger 时，曾误写 d（dsh-selfmem.log）
+- [60] dsh-vendor-bypass 的热重载虽完成缓存清理和 fiber 重建，（dsh-selfmem.log）
+- [61] junction 形态的插件若只按包名清缓存，可能漏掉真实目录中的子模块；应同时（dsh-selfmem.log）
+- [62] 插件自重载已有自杀保护和最小时间间隔限制，以防止自重载引发循环重启。（dsh-selfmem.log）
+- [63] 本机插件目录使用 junction/link 形态；按包名匹配热重载可能遗漏真实（dsh-selfmem.log）
+- [64] dsh-vendor-bypass 用于让厂商 API 直连、绕过 DevSid（dsh-selfmem.log）
+- [65] 卸载 @dsh-external/dsh-task-ledger 时曾误写 di（dsh-selfmem.log）
+- [66] D:\deepseek\plugins\harnessmm-dsh 当前为源已删（dsh-selfmem.log）
+- [67] self-reload 已设置最小间隔和重载窗口保护，用于防止自重载引发连环自杀（dsh-selfmem.log）
+- [68] 卸载 @dsh-external/dsh-task-ledger 时，误写同 i（dsh-selfmem.log）
+- [69] dsh-vendor-bypass 热重载后状态仍为 failed；日志显示 a（dsh-selfmem.log）
+- [70] junction 形态插件按包名匹配可能只清入口缓存而遗漏子模块，热重载时还需按（dsh-selfmem.log）
+- [71] 悬空 junction 目录不可读时，watch-dangling 会跳过自动重（dsh-selfmem.log）
+- [72] 用户本地 DevSidecar/DeepSeek 插件环境使用 D:\deeps（dsh-selfmem.log）
+- [73] dsh-vendor-bypass 的用途是让厂商 API 直连、绕过 DevS（dsh-selfmem.log）
+- [74] 卸载 @dsh-external/dsh-task-ledger 时曾误将 pr（dsh-selfmem.log）
+- [75] 热重载 junction 形态插件时，仅按包名匹配可能只清入口缓存而遗漏子模块；（dsh-selfmem.log）
+- [76] 插件自重载需要最小间隔和重载窗口保护，以避免连续自触发或循环自杀。（dsh-selfmem.log）
+- [77] 已卸载 @dsh-external/dsh-owbridge；误写的 dsh-t（dsh-selfmem.log）
+- [78] dsh-vendor-bypass 热重载后状态仍为 failed，且日志显示（dsh-selfmem.log）
+- [79] D:\deepseek\plugins\harnessmm-dsh 是源已删除或（dsh-selfmem.log）
+- [80] junction 形态插件仅按包名匹配会遗漏真实模块，热重载需同时按 realp（dsh-selfmem.log）
+- [81] 用户的 DevSidecar 环境使用 junction 将 profile/n（dsh-selfmem.log）
+- [82] 热重载插件时，除包名匹配外还必须按 junction 目标的 realpath（dsh-selfmem.log）
+- [83] 卸载 @dsh-external/dsh-task-ledger 时，误将 id（dsh-selfmem.log）
+- [84] dsh-vendor-bypass 的设计目标是让厂商 API 直连、绕过 De（dsh-selfmem.log）
+- [85] 自重载需要最小时间间隔和重载窗口保护，以避免自杀式重载形成循环。（dsh-selfmem.log）
+- [86] 在 D:\deepseek\plugins 下管理 DevSidecar 插件注（dsh-selfmem.log）
+- [87] dsh-vendor-bypass 用于让厂商 API 直连而不经过 DevSi（dsh-selfmem.log）
+- [88] 卸载 @dsh-external/dsh-task-ledger 时，不能误写（dsh-selfmem.log）
+- [89] junction 形态的插件仅按包名匹配缓存可能只更新入口而遗留旧子模块；热重载（dsh-selfmem.log）
+- [90] 注入器自重载有 1–2 秒自杀重建窗口及最小间隔节流，以防止连环自杀；自重载前还（dsh-selfmem.log）
+- [91] 用户曾要求把这个补丁同步到项目源码里，以避免插件更新后丢失。（dsh-selfmem.log）
+- [92] 额度耗尽（429 code 14018）后若要使用更多账号积分，需登录第 2 个（dsh-selfmem.log）
+- [93] 上下文压缩时不要重试已 DEAD 的 refs 或探测稀疏 ref 编号，只能使（dsh-selfmem.log）
+- [94] 用户曾要求把相关补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [95] 对话中记录：DeepSeek 额度耗尽（429 code 14018）时，要用更（dsh-selfmem.log）
+- [96] self-heal.log 记录 watch-dangling：D:\deeps（dsh-selfmem.log）
+- [97] 用户希望把相关补丁同步进项目源码，以避免插件更新后丢失。（dsh-selfmem.log）
+- [98] 额度耗尽（429 code 14018）时，若要使用更多账号积分，需登录第 2（dsh-selfmem.log）
+- [99] 使用 compress 前应先调用 acp_status，只使用其列出的 liv（dsh-selfmem.log）
+- [100] D:\deepseek\plugins\harnessmm-dsh 目录不可读（（dsh-selfmem.log）
+- [101] 用户曾要求把补丁同步到项目源码里，以避免插件更新后丢失。（dsh-selfmem.log）
+- [102] 压缩失效 refs 会失败；只用 acp_status 列出的 live ref（dsh-selfmem.log）
+- [103] CodeBuddy 额度不足时：登录第2号后运行 import-desktop（dsh-selfmem.log）
+- [104] 用户希望把补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [105] 账号额度耗尽时，如需更多账号积分，需要登录第 2 个号后运行 `node D:\（dsh-selfmem.log）
+- [106] 上下文压缩时，若请求范围中的 refs 已变成 DEAD，不要重试同一范围，应先（dsh-selfmem.log）
+- [107] 摘要记录用户曾要求把某个补丁同步到项目源码，以避免插件更新后丢失。（dsh-selfmem.log）
+- [108] 上下文压缩请求遇到 DEAD/不可锚定 ref 时不要重试原范围，应运行 acp（dsh-selfmem.log）
+- [109] 上下文压缩请求中，客户端改写或丢弃消息后对应 refs 会变为 DEAD，后续包（dsh-selfmem.log）
+- [110] dsh-workbuddy-patchguard 热重载时 client 跳过是（dsh-selfmem.log）
+- [111] 2026-11-28 的 self-heal 日志显示 D:\deepseek\（dsh-selfmem.log）
+- [112] 片段中提到：要用更多账号积分需登录第 2 个号后执行 node D:\deeps（dsh-selfmem.log）
+- [113] 上下文压缩时，被重写或丢弃消息对应的 refs 会标记为 DEAD，不能再用这些（dsh-selfmem.log）
+- [114] 上下文压缩时不要猜测或重试已拒绝/DEAD 的 ref 范围，只能使用 acp_（dsh-selfmem.log）
+- [115] harnessmm-dsh 插件目录曾因 D:\deepseek\plugins（dsh-selfmem.log）
+- [116] 用户曾请求把补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [117] DeepSeek 报 429 code 14018 额度耗尽时，需登录第 2 个（dsh-selfmem.log）
+- [118] 上下文压缩时，被标 DEAD 的 ref 不能再用于压缩请求，ref 编号稀疏也（dsh-selfmem.log）
+- [119] DeepSeek 额度耗尽（429 code 14018）后，要用更多账号积分需（dsh-selfmem.log）
+- [120] 用户希望补丁同步到项目源码中，以避免插件更新后丢失。（dsh-selfmem.log）
+- [121] self-heal 日志显示 D:\deepseek\plugins\harne（dsh-selfmem.log）
+- [122] 压缩引用失效时应先运行 acp_status，只压缩它报告的 live refs（dsh-selfmem.log）
+- [123] 曾要求把补丁同步到项目源码里，以避免插件更新后丢失。（dsh-selfmem.log）
+- [124] dsh-workbuddy-patchguard 热重载时 client 被跳过（dsh-selfmem.log）
+- [125] 压缩上下文时，DEAD refs 所在范围不可再压缩，只能使用 acp_stat（dsh-selfmem.log）
+- [126] 历史摘要显示，DeepSeek 额度耗尽（429 code 14018）后若要更（dsh-selfmem.log）
+- [127] ACP compress 遇到包含 DEAD ref 的 range 时不能重试（dsh-selfmem.log）
+- [128] harnessmm-dsh 插件目录在 2026-11-28 的 self-he（dsh-selfmem.log）
+- [129] 如需更多账号积分，需登录第 2 个号后运行 `node D:\deepseek\（dsh-selfmem.log）
+- [130] 用户曾要求把这个补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [131] 摘要显示 DeepSeek API 曾出现 429 code 14018 额度耗（dsh-selfmem.log）
+- [132] DeepSeek 额度耗尽（429 code 14018）后，如需更多账号积分，（dsh-selfmem.log）
+- [133] 上下文压缩时不要把已知 DEAD 的范围（如 m03951..m04009）换形（dsh-selfmem.log）
+- [134] 上下文压缩必须只用 acp_status 当前列出的 refs：DEAD ref（dsh-selfmem.log）
+- [135] 用户曾要求把补丁同步到项目源码，避免插件更新后丢失。（dsh-selfmem.log）
+- [136] 压缩时不要用已 DEAD 的 refs 范围，只用 acp_status 列出的（dsh-selfmem.log）
+- [137] 用户希望补丁同步到项目源码，避免插件更新后丢失。（dsh-selfmem.log）
+- [138] 上下文压缩时，已 DEAD 或不可锚定的 refs 不能再纳入任何范围，应运行（dsh-selfmem.log）
+- [139] 要用更多账号积分，需要先登录第 2 个号后执行 node D:\deepseek（dsh-selfmem.log）
+- [140] 用户希望把补丁同步进项目源码，避免插件更新后丢失。（dsh-selfmem.log）
+- [141] 压缩只用 acp_status 的 live refs；DEAD refs 不可（dsh-selfmem.log）
+- [142] 用户要求把补丁同步到项目源码里，以避免插件更新后丢失。（dsh-selfmem.log）
+- [143] dsh-workbuddy-patchguard 热重载时 client 因无（dsh-selfmem.log）
+- [144] 用户曾提出『把这个补丁也同步到项目源码里，避免插件更新后丢』。（dsh-selfmem.log）
+- [145] 要用更多 DeepSeek 账号积分，需要先登录第 2 个账号，再执行 `nod（dsh-selfmem.log）
+- [146] 用户希望把补丁同步到项目源码，避免插件更新后丢失。（dsh-selfmem.log）
+- [147] 要用更多账号积分需登录第 2 个号后运行 `node D:\deepseek\_（dsh-selfmem.log）
+- [148] D:\deepseek\plugins\harnessmm-dsh 因源被删或悬（dsh-selfmem.log）
+- [149] 用户要求把补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [150] DeepSeek 额度耗尽（429 code 14018）后，若要用更多账号积分（dsh-selfmem.log）
+- [151] 压缩上下文时，若报错 refs 已 DEAD/不再锚定消息，不要重试旧范围，应运（dsh-selfmem.log）
+- [152] 账号积分额度耗尽时，需登录第 2 个号后执行 `node D:\deepseek（dsh-selfmem.log）
+- [153] D:\deepseek\plugins\harnessmm-dsh 曾因源被删或（dsh-selfmem.log）
+- [154] 用户要求把补丁同步到项目源码，避免插件更新后丢失。（dsh-selfmem.log）
+- [155] 上下文压缩时不要重试包含已失效 DEAD refs 的范围，应先用 acp_st（dsh-selfmem.log）
+- [156] 用户曾要求把补丁同步到项目源码，以避免插件更新后丢失。（dsh-selfmem.log）
+- [157] 遇到账号额度耗尽时，要用更多账号积分需要登录第 2 个号并执行 node D:\（dsh-selfmem.log）
+- [158] D:\deepseek\plugins\harnessmm-dsh 曾因目录不可（dsh-selfmem.log）
+- [159] 在 ACP 压缩中选择范围时只能使用 acp_status 报告的 live r（dsh-selfmem.log）
+- [160] DeepSeek 额度耗尽报 429 code 14018 时，要增加可用账号积（dsh-selfmem.log）
+- [161] 压缩失败：失效 ref 不可重试，只用 acp_status 列出的 live（dsh-selfmem.log）
+- [162] 用户曾要求把补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [163] 上下文压缩时，若请求的 refs 已变成 DEAD，不要再重试包含这些 refs（dsh-selfmem.log）
+- [164] 用户曾要求把补丁同步到项目源码，避免插件更新丢失。（dsh-selfmem.log）
+- [165] 上下文压缩只用 acp_status 列出的 live refs，DEAD re（dsh-selfmem.log）
+- [166] 使用 acp 压缩上下文时，DEAD refs 不能在现在或以后压缩，不要重试包（dsh-selfmem.log）
+- [167] dsh-workbuddy-patchguard 没有 client 声明，因此（dsh-selfmem.log）
+- [168] 曾记录到 D:\deepseek\plugins\harnessmm-dsh 目（dsh-selfmem.log）
+- [169] 压缩失败时 DEAD refs 不可重试；只用 acp_status 列出的 l（dsh-selfmem.log）
+- [170] 压缩请求只能用 acp_status 返回的 live refs；已 DEAD（dsh-selfmem.log）
+- [171] 用户希望把补丁同步到项目源码中，避免插件更新后丢失。（dsh-selfmem.log）
+- [172] 如需更多账号积分，需先登录第 2 个账号再执行 `node D:\deepsee（dsh-selfmem.log）
+- [173] 压缩上下文必须使用 acp_status 当前列出的可压缩 refs；DEAD（dsh-selfmem.log）
+- [174] 出现额度耗尽 429 code 14018 时，若要用更多账号积分需登录第 2（dsh-selfmem.log）
+- [175] 自动重载在 D:\deepseek\plugins\harnessmm-dsh（dsh-selfmem.log）
+- [176] 压缩上下文时，已记为 DEAD 的 refs 或由客户端重写/丢弃消息覆盖的范围（dsh-selfmem.log）
+- [177] DeepSeek 账号额度耗尽（429 code 14018）后，要用更多账号积（dsh-selfmem.log）
+- [178] ACP 上下文压缩时，若请求范围因消息被改写或删除而变为 DEAD，不要重试该范（dsh-selfmem.log）
+- [179] 用户曾要求把补丁同步到项目源码中，以避免插件更新后丢失。（dsh-selfmem.log）
+- [180] ACP 压缩请求中，被标记为 DEAD 的 refs 不能再用于压缩；应运行 a（dsh-selfmem.log）
+- [181] dsh-workbuddy-patchguard 热重载完成；client 因无（dsh-selfmem.log）
+- [182] harnessmm-dsh 自动重载曾因 D:\deepseek\plugins（dsh-selfmem.log）
+- [183] 日志摘要称，额度耗尽（429 code 14018）后若要用更多账号积分，需登录（dsh-selfmem.log）
+- [184] 压缩失败因请求DEAD refs；先acp_status，只用其列出的live（dsh-selfmem.log）
+- [185] DeepSeek额度耗尽需登录第2个号后运行 wb_accounts.mjs i（dsh-selfmem.log）
+- [186] 压缩上下文前先查 acp_status，只用 live refs；DEAD/旧（dsh-selfmem.log）
+
+## 2026-11-29（122 条）
+- [187] 若要使用更多账号积分，需登录第 2 个账号后执行 `node D:\deepse（dsh-selfmem.log）
+- [188] ACP 压缩遇到 DEAD refs/内容变更导致范围无法锚定时，不要重试该范围（dsh-selfmem.log）
+- [189] 更多账号积分需要登录第 2 个号后运行 node D:\deepseek\_di（dsh-selfmem.log）
+- [190] dsh-workbuddy-patchguard 在没有 client 声明时跳（dsh-selfmem.log）
+- [191] 压缩请求出现 Requested range(s) cannot be anch（dsh-selfmem.log）
+- [192] 压缩上下文时，已标记 DEAD 的 refs 范围不能重试，应运行 acp_st（dsh-selfmem.log）
+- [193] 要增加 DeepSeek 账号积分，需要先登录第 2 个账号，再运行 node（dsh-selfmem.log）
+- [194] dsh-workbuddy-patchguard 热重载时，若没有 client（dsh-selfmem.log）
+- [195] 自动重载遇到源目录被删或悬空 junction 时会以 watch-dangli（dsh-selfmem.log）
+- [196] 补丁需同步到项目源码，避免插件更新后丢失（dsh-selfmem.log）
+- [197] 压缩上下文勿重试 DEAD refs，只用 acp_status 列出的 liv（dsh-selfmem.log）
+- [198] 上下文压缩只能用 acp_status 列出的 live refs；DEAD r（dsh-selfmem.log）
+- [199] dsh-workbuddy-patchguard 热重载中 client 因无声（dsh-selfmem.log）
+- [200] 使用 acp/compress 时只能压缩 acp_status 当前列出的 l（dsh-selfmem.log）
+- [201] 用户曾要求把 dsh-workbuddy-patchguard 补丁同步到项目源（dsh-selfmem.log）
+- [202] 上下文压缩时，若 refs 被标记为 DEAD（客户端改写/丢弃消息且无 act（dsh-selfmem.log）
+- [203] 用户希望把守护补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [204] DeepSeek 额度耗尽报 429 code 14018 时，要用更多账号积分（dsh-selfmem.log）
+- [205] 上下文压缩遇到 DEAD ref 后不要重试包含该 ref 的范围，应调用 ac（dsh-selfmem.log）
+- [206] watch-dangling 表示目录不可读，常见原因是源被删或悬空 junct（dsh-selfmem.log）
+- [207] 上下文压缩遇到 DEAD/不可锚定 refs 时不要重试该范围，应运行 acp_（dsh-selfmem.log）
+- [208] 历史摘要曾记录：DeepSeek 额度耗尽（429 code 14018）后，如（dsh-selfmem.log）
+- [209] self-heal.log 显示 D:\deepseek\plugins\har（dsh-selfmem.log）
+- [210] 压缩只能用 acp_status 列出的 live refs；DEAD refs（dsh-selfmem.log）
+- [211] 压缩请求遇到 DEAD refs/content-changed 导致 rang（dsh-selfmem.log）
+- [212] 要获取更多账号积分，需登录第 2 个号后运行 `node D:\deepseek（dsh-selfmem.log）
+- [213] 用户曾请求把补丁同步到项目源码里，以避免插件更新后丢失。（dsh-selfmem.log）
+- [214] DeepSeek 账号额度曾耗尽（429 code 14018）；要增加账号积分（dsh-selfmem.log）
+- [215] 上下文压缩时，已标记为 DEAD 的 refs 不能再压缩也不要重试，应运行 a（dsh-selfmem.log）
+- [216] 用户曾要求把某补丁同步到项目源码，以避免插件更新后丢失。（dsh-selfmem.log）
+- [217] 压缩上下文时，使用已被改写或丢弃而成为 DEAD 的 refs 会导致请求失败；（dsh-selfmem.log）
+- [218] D:\deepseek\plugins\harnessmm-dsh 目录不可读、（dsh-selfmem.log）
+- [219] 压缩失败因 refs 已失效；不要探测编号，只用 acp_status 列出的（dsh-selfmem.log）
+- [220] dsh-workbuddy-patchguard 无 client 声明，热重载（dsh-selfmem.log）
+- [221] 账号额度耗尽（429 code 14018）时，需登录第 2 个号后执行 nod（dsh-selfmem.log）
+- [222] 会话压缩时，已标记 DEAD 的 refs 不能再用于压缩，也不能重试包含它们的（dsh-selfmem.log）
+- [223] 用户曾请求把补丁同步到项目源码，避免插件更新后丢失。（dsh-selfmem.log）
+- [224] 此前 DeepSeek 免费额度耗尽时报 429 code 14018，要用更多（dsh-selfmem.log）
+- [225] 压缩上下文时，遇到 DEAD/unanchored refs 不要重试原范围，应（dsh-selfmem.log）
+- [226] 用户曾要求把该补丁同步到项目源码里，以避免插件更新后丢失。（dsh-selfmem.log）
+- [227] 上下文压缩时，被客户端重写或丢弃的旧 refs 会被标记为 DEAD，不可再用包（dsh-selfmem.log）
+- [228] D:\deepseek\plugins\harnessmm-dsh 目录不可读时（dsh-selfmem.log）
+- [229] 用户希望把补丁同步到项目源码里，以避免插件更新后丢失。（dsh-selfmem.log）
+- [230] 在 DeepSeek API 遇 429 code 14018/额度耗尽时，需要（dsh-selfmem.log）
+- [231] 用户此前要求把补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [232] 此前用户要求把补丁同步到项目源码，以避免插件更新后丢。（dsh-selfmem.log）
+- [233] 上下文压缩请求包含 DEAD ref 时不能重试该范围，应运行 acp_stat（dsh-selfmem.log）
+- [234] dsh-workbuddy-patchguard 热重载时，client 因无（dsh-selfmem.log）
+- [235] 用户希望修复补丁同步写入项目源码而非只留在插件热补丁中，以避免插件更新后丢失。（dsh-selfmem.log）
+- [236] ACP 压缩请求只能使用 acp_status 列出的 live/eligibl（dsh-selfmem.log）
+- [237] ACP 压缩时 DEAD refs 不可再请求，需用 acp_status 获取（dsh-selfmem.log）
+- [238] dsh-workbuddy-patchguard 无 client 声明时跳过（dsh-selfmem.log）
+- [239] refs 背后消息被改写会变 DEAD；压缩前用 acp_status 取 li（dsh-selfmem.log）
+- [240] 额度耗尽后若要使用更多账号积分，需登录第 2 个号并执行 `node D:\de（dsh-selfmem.log）
+- [241] dsh-workbuddy-patchguard 没有 client 声明，热重（dsh-selfmem.log）
+- [242] 用户要求把 dsh-workbuddy-patchguard 相关补丁同步到项目（dsh-selfmem.log）
+- [243] dsh-workbuddy-patchguard 热重载时 client 跳过属（dsh-selfmem.log）
+- [244] 压缩上下文时，已被 client 改写或丢弃的 DEAD refs 不能再作为可（dsh-selfmem.log）
+- [245] 遇到 429 code 14018 额度耗尽时，要用更多账号积分需登录第 2 个（dsh-selfmem.log）
+- [246] 上下文压缩遇到 refs 已 DEAD/不再对应可见或折叠消息时不要重试该范围，（dsh-selfmem.log）
+- [247] DeepSeek 遇到 429 code 14018 额度耗尽时，要用更多账号积（dsh-selfmem.log）
+- [248] 压缩上下文时若 refs 被客户端重写或丢弃变成 DEAD，不要重试该范围，应先（dsh-selfmem.log）
+- [249] 历史摘要提到 DeepSeek 账号额度耗尽（429 code 14018）时，（dsh-selfmem.log）
+- [250] 压缩只用 acp_status 的 live refs；dead range 不（dsh-selfmem.log）
+- [251] 用户曾要求把该补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [252] DeepSeek API key 额度耗尽时会报 429 code 14018；（dsh-selfmem.log）
+- [253] self-heal.log 记录 D:\deepseek\plugins\har（dsh-selfmem.log）
+- [254] 导入更多 DeepSeek 账号积分到桌面端需先登录第 2 个号，再运行 nod（dsh-selfmem.log）
+- [255] harnessmm-dsh 插件目录曾因源被删或悬空 junction 不可读，（dsh-selfmem.log）
+- [256] 此前压缩摘要记录：额度耗尽（429 code 14018）后，要用更多账号积分需（dsh-selfmem.log）
+- [257] 同一会话内，被客户端改写或丢弃消息对应的旧 refs 会变成 DEAD，包含它们（dsh-selfmem.log）
+- [258] DeepSeek 额度耗尽出现 429 code 14018 时，可用第 2 个（dsh-selfmem.log）
+- [259] 压缩上下文时若 ref 已被客户端重写/丢弃并记为 DEAD，不要重试包含该 r（dsh-selfmem.log）
+- [260] 压缩失败因refs已DEAD；勿重试，按acp_status选live refs（dsh-selfmem.log）
+- [261] 用户希望补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [262] 账号额度耗尽（429 code 14018）后，如需更多账号积分，需登录第 2（dsh-selfmem.log）
+- [263] 压缩只用 acp_status 列出的 live refs；ref 稀疏，勿探测（dsh-selfmem.log）
+- [264] 用户倾向把补丁同步到项目源码，避免插件更新后丢失。（dsh-selfmem.log）
+- [265] 压缩失败遇 DEAD refs 时勿重试，改用 acp_status 的 liv（dsh-selfmem.log）
+- [266] ref 编号稀疏且会话代际变化后可从 m00001 重启，勿探测。（dsh-selfmem.log）
+- [267] 上下文压缩时，包含已变 DEAD ref 的范围无法压缩，应调用 acp_sta（dsh-selfmem.log）
+- [268] 用户曾要求把补丁同步到项目源码，以免插件更新后丢失。（dsh-selfmem.log）
+- [269] DeepSeek 账号 qf 额度耗尽（429 code 14018）时，若要更（dsh-selfmem.log）
+- [270] 用户曾要求把某个补丁同步到项目源码里，以避免插件更新后丢失。（dsh-selfmem.log）
+- [271] DeepSeek 额度耗尽且需要更多账号积分时，需登录第 2 个号后执行 `no（dsh-selfmem.log）
+- [272] 上下文压缩时，被客户端改写或丢弃的 refs 会记为 DEAD，不能再用包含它们（dsh-selfmem.log）
+- [273] 压缩上下文时，被客户端改写或丢弃消息背后的旧 refs 会变为 DEAD，不能再（dsh-selfmem.log）
+- [274] self-heal 日志曾因 D:\deepseek\plugins\harne（dsh-selfmem.log）
+- [275] DeepSeek 账号额度耗尽（429 code 14018）时，登录第 2 个（dsh-selfmem.log）
+- [276] 上下文压缩时，包含被工具标记为 DEAD 的 ref 的范围不可重试，应先运行（dsh-selfmem.log）
+- [277] 上下文压缩时，已被客户端改写或丢弃的 refs 会被记为 DEAD，包含它们的范（dsh-selfmem.log）
+- [278] DEAD refs 不可再压缩；压缩须只用 acp_status 列出的 liv（dsh-selfmem.log）
+- [279] DeepSeek 额度耗尽（429 code 14018）时，若要使用更多账号积（dsh-selfmem.log）
+- [280] 压缩上下文时只能使用 acp_status 当前列出的 live refs；DE（dsh-selfmem.log）
+- [281] self-heal 审计显示 D:\deepseek\plugins\harne（dsh-selfmem.log）
+- [282] 用户希望把插件补丁同步到项目源码里，以避免插件更新后丢失。（dsh-selfmem.log）
+- [283] 压缩会话历史时只使用 acp_status 列出的 live/eligible（dsh-selfmem.log）
+- [284] 压缩不可请求 DEAD refs；用 acp_status 仅选 live re（dsh-selfmem.log）
+- [285] 补丁需同步到项目源码，避免插件更新后丢失。（dsh-selfmem.log）
+- [286] DeepSeek API key 额度耗尽会出现 429 code 14018；（dsh-selfmem.log）
+- [287] D:\deepseek\plugins\harnessmm-dsh 源被删或悬空（dsh-selfmem.log）
+- [288] 额度耗尽报 429 code 14018 时，要用更多账号积分需登录第 2 个号（dsh-selfmem.log）
+- [289] DeepSeek 额度耗尽（429 code 14018）时，如需更多账号积分，（dsh-selfmem.log）
+- [290] 上下文压缩时若请求的 refs 已 DEAD 或因内容变更不再可锚定，不要重试该（dsh-selfmem.log）
+- [291] DeepSeek 额度耗尽（429 code 14018）时，需登录第 2 个号（dsh-selfmem.log）
+- [292] 压缩请求不要包含已知 DEAD 的 refs，也不要按编号探测；只使用 acp_（dsh-selfmem.log）
+- [293] D:\deepseek\plugins\harnessmm-dsh 曾被审计为目（dsh-selfmem.log）
+- [294] DeepSeek 429 code 14018；第2账号后运行 wb_accou（dsh-selfmem.log）
+- [295] 账号积分耗尽（429 code 14018）时，需登录第 2 个号后运行 `no（dsh-selfmem.log）
+- [296] 上下文压缩遇到 DEAD refs 时不要重试被拒 range 或探测稀疏 re（dsh-selfmem.log）
+- [297] DeepSeek 额度耗尽（429 code 14018）时，需用第 2 个账号（dsh-selfmem.log）
+- [298] 上下文压缩时，已被客户端改写或丢弃消息支撑的 refs 会被标记为 DEAD，包（dsh-selfmem.log）
+- [299] 上下文压缩时只能使用 acp_status 当前列出的 live refs 或（dsh-selfmem.log）
+- [300] ref 空间是稀疏的，session-generation change 后 r（dsh-selfmem.log）
+- [301] harnessmm-dsh 目录不可读（源被删或悬空 junction）时，se（dsh-selfmem.log）
+- [302] 如需更多 DeepSeek 账号积分，既往记录要求先登录第 2 个号，再运行 n（dsh-selfmem.log）
+- [303] ACP 压缩只能使用 acp_status 列出的 live/compressi（dsh-selfmem.log）
+- [304] D:\deepseek\plugins\harnessmm-dsh 曾反复出现（dsh-selfmem.log）
+- [305] 用户希望把这个补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [306] DeepSeek 额度耗尽后，若要用更多账号积分，需要先登录第 2 个号，再运行（dsh-selfmem.log）
+- [307] ACP 压缩时不要重试被标记为 DEAD 的 refs；应运行 acp_stat（dsh-selfmem.log）
+- [308] 需要更多账号积分时需登录第 2 个号后运行 node D:\deepseek\_（dsh-selfmem.log）
+
+## 2026-11-30（141 条）
+- [309] 历史压缩摘要记录：DeepSeek 额度耗尽（429 code 14018）后，（dsh-selfmem.log）
+- [310] 压缩范围含 DEAD ref 会失败；只用 acp_status 列出的 liv（dsh-selfmem.log）
+- [311] DeepSeek 额度耗尽后，更多积分需登录第2个号并导入 desktop。（dsh-selfmem.log）
+- [312] 当额度耗尽报 429 code 14018 且需要更多账号积分时，需要先登录第（dsh-selfmem.log）
+- [313] acp 压缩时，被标记 DEAD 的 refs 现在或以后都不能再压缩；不要重试（dsh-selfmem.log）
+- [314] DeepSeek 额度耗尽（429 code 14018）时，需要登录第 2 个（dsh-selfmem.log）
+- [315] D:\deepseek\plugins\harnessmm-dsh 源目录被删或（dsh-selfmem.log）
+- [316] 上下文压缩时不要猜测或重试 DEAD/不可锚定 ref 范围，应运行 acp_s（dsh-selfmem.log）
+- [317] harnessmm-dsh 插件目录 D:\deepseek\plugins\h（dsh-selfmem.log）
+- [318] 希望补丁同步进项目源码，避免插件更新后丢失。（dsh-selfmem.log）
+- [319] DeepSeek 额度耗尽需登录第2号，再执行 wb_accounts.mjs（dsh-selfmem.log）
+- [320] 用户希望把插件补丁同步到项目源码里，避免插件更新后丢失。（dsh-selfmem.log）
+- [321] 用户环境中若 DeepSeek 额度耗尽（429 code 14018）且需更多（dsh-selfmem.log）
+- [322] ACP 压缩时，被客户端改写或丢弃消息导致 DEAD 的 refs 不能再作为压（dsh-selfmem.log）
+- [323] 用户希望将插件补丁同步到项目源码中，避免插件更新后丢失。（dsh-selfmem.log）
+- [324] 曾记录：DeepSeek 额度耗尽（429 code 14018）时，要用更多账（dsh-selfmem.log）
+- [325] `D:\deepseek\plugins\harnessmm-dsh` 曾因目录（dsh-selfmem.log）
+- [326] 用户曾要求把某个补丁也同步到项目源码，避免插件更新后丢失。（dsh-selfmem.log）
+- [327] 在 acp 上下文压缩中，被判定 DEAD 的 refs 不能再压缩或重试，只能（dsh-selfmem.log）
+- [328] 压缩时失效 refs 不要重试，只能用 acp_status 列出的 live（dsh-selfmem.log）
+- [329] 用户希望补丁同步进项目源码，避免插件更新后丢失。（dsh-selfmem.log）
+- [330] DeepSeek 额度耗尽时需登录第2号并导入桌面端账号。（dsh-selfmem.log）
+- [331] DeepSeek 额度耗尽报 429 code 14018 时，若要用更多账号积（dsh-selfmem.log）
+- [332] 上下文压缩时不要把不可锚定或 DEAD 的 refs 再纳入任何 range，应（dsh-selfmem.log）
+- [333] dsh 的 watch-dangling 表示目录不可读，常见原因是源被删或悬空（dsh-selfmem.log）
+- [334] ACP 压缩遇 DEAD refs 时不可重试旧范围，需用 acp_status（dsh-selfmem.log）
+- [335] ACP 压缩请求若包含已被改写或丢弃且不再可见或折叠的 DEAD ref，该范围（dsh-selfmem.log）
+- [336] 从新压缩块检索细节时应先调用 search_context，只有摘要片段不足时才（dsh-selfmem.log）
+- [337] dsh-workbuddy-patchguard 在无 client 声明时跳过（dsh-selfmem.log）
+- [338] self-heal.log 中 harnessmm-dsh 目录不可读（源被删或（dsh-selfmem.log）
+- [339] 压缩 ref 范围时不要重试 DEAD 或不可锚定的范围，应只使用 acp_st（dsh-selfmem.log）
+- [340] 账号积分/额度耗尽时，可通过登录第 2 个号后运行 `node D:\deeps（dsh-selfmem.log）
+- [341] harnessmm-dsh 插件目录不可读或为悬空 junction 时，wat（dsh-selfmem.log）
+- [342] DeepSeek 账号积分耗尽（429 code 14018）时，若要用更多积分（dsh-selfmem.log）
+- [343] 上下文压缩时，已被 client 改写或删除而变成 DEAD 的 refs 不能（dsh-selfmem.log）
+- [344] 2026-11-28 曾观察到 D:\deepseek\plugins\harn（dsh-selfmem.log）
+- [345] DeepSeek加额度：登录第2个号后运行 wb_accounts.mjs im（dsh-selfmem.log）
+- [346] ACP 压缩失败提示：包含已 DEAD 的 ref（如 m04009）的范围不能（dsh-selfmem.log）
+- [347] 遇到 429 code 14018 且需要更多账号积分时，处理方式是登录第 2（dsh-selfmem.log）
+- [348] self-heal.log 曾因 D:\deepseek\plugins\har（dsh-selfmem.log）
+- [349] 上下文压缩时，包含 DEAD refs 的范围不可压缩；应先运行 acp_sta（dsh-selfmem.log）
+- [350] 压缩请求含 DEAD refs 时不可重试，需用 acp_status 的 li（dsh-selfmem.log）
+- [351] 压缩上下文时，若 refs 已变成 DEAD 或范围被拒绝，不要再重试该范围，应（dsh-selfmem.log）
+- [352] 遇到 DeepSeek 429 code 14018 且需要更多账号积分时，需登（dsh-selfmem.log）
+- [353] DeepSeek 额度耗尽（429 code 14018）后，增加账号积分需登录（dsh-selfmem.log）
+- [354] 上下文压缩请求中已 DEAD 的 refs 不能再被压缩；只能使用 acp_st（dsh-selfmem.log）
+- [355] 故障审计显示 self-heal 遇到目录不可读（源被删或悬空 junction（dsh-selfmem.log）
+- [356] 用户要求研报按写毕业论文的标准来写，必须有引用（原话：我希望你能抱着写毕业论文的（dsh-selfmem.log）
+- [357] 研报正文的中文字数必须落在指定区间内（约 5000–8000 个 CJK 字，上（dsh-selfmem.log）
+- [358] 研报验收清单固定包含：反方证据章、锚定基准、研究局限 A.4、风险提示、无投资评（dsh-selfmem.log）
+- [359] 研报与 radar 是不同体裁（radar 是选品决策工具，研报是产业判断研究）（dsh-selfmem.log）
+- [360] 项目根目录为 D:\研报变现路径研究，每份研报放在 industry-resea（dsh-selfmem.log）
+- [361] 用户要求研报按「写毕业论文」的标准来写，必须有引用和来源支撑，不能只是叙述。（dsh-selfmem.log）
+- [362] 研报中文正文的 CJK 字数必须落在规定区间内，上限约为 8000 字（7995（dsh-selfmem.log）
+- [363] 研报验收清单固定包含：反方证据章、锚定基准、研究局限、风险提示、无投资评级、来源（dsh-selfmem.log）
+- [364] 研报项目目录结构为 industry-research/<主题>/{report（dsh-selfmem.log）
+- [365] 用户要求研报按写毕业论文的标准来写，必须有引用支撑（dsh-selfmem.log）
+- [366] 研报中文正文有字数区间约束，上限为 8000 个汉字，需用脚本统计 CJK 字符（dsh-selfmem.log）
+- [367] 研报交付前要跑自检脚本，覆盖数字核对、反方证据章、锚定基准、研究局限、风险提示、（dsh-selfmem.log）
+- [368] 研报项目根目录为 D:\研报变现路径研究，单篇产物结构为 industry-re（dsh-selfmem.log）
+- [369] 用户关注/使用 Agent2API 项目：本地 AI 路由网关，Rust + T（dsh-selfmem.log）
+- [370] 用户明确区分 WorkBuddy 客户端与 Agent2API 软件本身，提问对（dsh-selfmem.log）
+- [371] 用户的诊断/日志目录在 D:/deepseek/_diag（日志位于 _diag（dsh-selfmem.log）
+- [372] 用户正在开发/调试 Agent2API —— 本地 AI 路由网关（Rust +（dsh-selfmem.log）
+- [373] 用户会明确区分「WorkBuddy 客户端已登录」和「Agent2API 软件本（dsh-selfmem.log）
+- [374] 用户运行环境为 Windows（用户名 HUAWEI），工作目录 D:/deep（dsh-selfmem.log）
+- [375] 用户在本机 Windows（用户名 HUAWEI）上开发/调试 Agent2AP（dsh-selfmem.log）
+- [376] 用户明确区分 WorkBuddy 与 Agent2API：当他说「workbud（dsh-selfmem.log）
+- [377] Agent2API 是本地 AI 路由网关：把各 AI 客户端的登录态/订阅额度（dsh-selfmem.log）
+- [378] 用户关注/使用的是 Agent2API——本地 AI 路由网关（Rust + T（dsh-selfmem.log）
+- [379] 用户曾明确澄清：他问的是 Agent2API 软件本身，不是 WorkBuddy（dsh-selfmem.log）
+- [380] 诊断实例的固定配置：API 端口 3065、监听 127.0.0.1、API K（dsh-selfmem.log）
+- [381] 该环境踩过的坑：未找到 EasyClash 配置导致出口不可用、只能走直连；且启（dsh-selfmem.log）
+- [382] 用户正在使用/调试 Agent2API——一个本地 AI 路由网关（Rust +（dsh-selfmem.log）
+- [383] 用户明确区分 Agent2API 与 WorkBuddy：WorkBuddy 已（dsh-selfmem.log）
+- [384] 用户环境为 Windows（用户名 HUAWEI），项目/诊断目录在 D:/de（dsh-selfmem.log）
+- [385] 诊断结论：本机未找到 EasyClash 配置，EasyClash 出口不可用，（dsh-selfmem.log）
+- [386] 用户在本机（Windows，用户名 HUAWEI，工作目录 D:/deepsee（dsh-selfmem.log）
+- [387] 用户明确区分 WorkBuddy 客户端与 Agent2API 软件本身，强调自（dsh-selfmem.log）
+- [388] 该机器上未找到 EasyClash 配置，Agent2API 启动时走直连出口；（dsh-selfmem.log）
+- [389] 用户正在开发/调试 Agent2API —— 一个本地 AI 路由网关（Rust（dsh-selfmem.log）
+- [390] 用户明确区分「WorkBuddy 已登录」与「Agent2API 软件本身」，强（dsh-selfmem.log）
+- [391] 用户运行环境为 Windows（用户名 HUAWEI），项目根目录在 D:/de（dsh-selfmem.log）
+- [392] Agent2API 主仓库为 github.com/aimod-cc/Agent（dsh-selfmem.log）
+- [393] 用户明确区分 WorkBuddy（客户端）与 Agent2API（软件本体），提（dsh-selfmem.log）
+- [394] 诊断实例使用配置目录 D:/deepseek/_diag/ph-3065、数据库（dsh-selfmem.log）
+- [395] 用户关注/使用 Agent2API：本地 AI 路由网关，把各 AI 客户端登录（dsh-selfmem.log）
+- [396] 用户会明确区分 WorkBuddy 客户端与 Agent2API 软件本身，提问（dsh-selfmem.log）
+- [397] 用户环境为 Windows（用户名 HUAWEI），桌面上有「Agent2API（dsh-selfmem.log）
+- [398] 用户关注/使用 Agent2API —— 一个本地 AI 路由网关（Rust +（dsh-selfmem.log）
+- [399] 用户明确区分 WorkBuddy 客户端与 Agent2API 软件本身，提问「（dsh-selfmem.log）
+- [400] 用户环境为 Windows（用户名 HUAWEI），工作目录 D:/deepse（dsh-selfmem.log）
+- [401] 用户在本机（Windows，用户目录 HUAWEI，工作盘 D:/deepsee（dsh-selfmem.log）
+- [402] 用户明确区分「WorkBuddy 客户端」与「Agent2API 软件」两件事，（dsh-selfmem.log）
+- [403] 用户正在开发/调试 Agent2API（本地 AI 路由网关，Rust + Ta（dsh-selfmem.log）
+- [404] 用户明确要求：问的是 Agent2API 软件本身，不要拿 WorkBuddy（dsh-selfmem.log）
+- [405] 用户关注端口占用/进程释放（如 3065 是否已释放）与启动日志前后 8 行的排（dsh-selfmem.log）
+- [406] 用户在做/使用 Agent2API（本地 AI 路由网关，Rust + Taur（dsh-selfmem.log）
+- [407] 用户环境为 Windows（用户名 HUAWEI），工作目录在 D:/deeps（dsh-selfmem.log）
+- [408] 用户关注/在做的项目是 Agent2API：本地 AI 路由网关，把各 AI 客（dsh-selfmem.log）
+- [409] 用户明确区分「WorkBuddy 登录」与「Agent2API 软件」两件事，提（dsh-selfmem.log）
+- [410] 用户运行环境为 Windows（用户名 HUAWEI，桌面有 Agent2API（dsh-selfmem.log）
+- [411] 诊断/隔离实例使用配置目录 D:/deepseek/_diag/ph-3065，（dsh-selfmem.log）
+- [412] Agent2API 默认端口 3065，管理面板与网关同端口，调用地址为 htt（dsh-selfmem.log）
+- [413] 诊断实例的配置目录为 D:/deepseek/_diag/ph-3065，数据库（dsh-selfmem.log）
+- [414] 该环境未找到 EasyClash 配置，出口仅走直连；启动时暂无可用登录态。（dsh-selfmem.log）
+- [415] 用户明确澄清过：他问的是 Agent2API 软件本身，而不是 WorkBudd（dsh-selfmem.log）
+- [416] 用户正在使用/调试 Agent2API —— 一个本地 AI 路由网关（Rust（dsh-selfmem.log）
+- [417] 用户明确区分「WorkBuddy 客户端」与「Agent2API 软件」两件事：（dsh-selfmem.log）
+- [418] 用户环境为 Windows（用户名 HUAWEI），项目/诊断文件放在 D:/d（dsh-selfmem.log）
+- [419] 用户在做 Agent2API 项目（Rust + Tauri 2 本地 AI 路（dsh-selfmem.log）
+- [420] 用户明确区分「WorkBuddy 登录」与「Agent2API 软件」两件事，问（dsh-selfmem.log）
+- [421] 用户在 Windows 上开发，工作目录在 D:/deepseek，诊断产物放在（dsh-selfmem.log）
+- [422] 用户在本机 Windows（用户名 HUAWEI）上运行/调试 Agent2AP（dsh-selfmem.log）
+- [423] Agent2API 实例监听 127.0.0.1:3065，配置目录 D:/de（dsh-selfmem.log）
+- [424] 用户曾明确纠正：他问的是 Agent2API 软件本身，不是 WorkBuddy（dsh-selfmem.log）
+- [425] 排障时使用隔离实例：配置目录 D:/deepseek/_diag/ph-3065（dsh-selfmem.log）
+- [426] 用户正在开发/调试 Agent2API——本地 AI 路由网关（Rust + T（dsh-selfmem.log）
+- [427] 用户开发环境为 Windows（用户名 HUAWEI），项目位于 D:/deep（dsh-selfmem.log）
+- [428] 用户明确区分 WorkBuddy 客户端登录与 Agent2API 软件本身——（dsh-selfmem.log）
+- [429] 用户要求端到端验证：登录后需在隔离实例确认账号入库，并跑通真实 /v1/chat（dsh-selfmem.log）
+- [430] 用户运行环境为 Windows（用户名 HUAWEI，工作目录 D:/deeps（dsh-selfmem.log）
+- [431] 用户正在开发/调试 Agent2API——一个本地 AI 路由网关（Rust +（dsh-selfmem.log）
+- [432] 用户曾明确澄清「我问的是 Agent2API 软件」，即讨论对象是 Agent2（dsh-selfmem.log）
+- [433] 用户明确纠正过：他问的是 Agent2API 软件本身，不要拿 WorkBudd（dsh-selfmem.log）
+- [434] 用户习惯用隔离实例做诊断：配置目录 D:/deepseek/_diag/ph-3（dsh-selfmem.log）
+- [435] 用户正在使用/开发 Agent2API——一个本地 AI 路由网关（Rust +（dsh-selfmem.log）
+- [436] 用户提问时明确区分「WorkBuddy 已登录」和「Agent2API 软件本身（dsh-selfmem.log）
+- [437] 用户运行环境为 Windows，工作目录涉及 D:/deepseek 与 C:/（dsh-selfmem.log）
+- [438] 用户在做/使用 Agent2API 项目：本地 AI 路由网关，把各 AI 客户（dsh-selfmem.log）
+- [439] 用户会明确区分「WorkBuddy 已登录」和「Agent2API 软件本身」两（dsh-selfmem.log）
+- [440] 用户环境为 Windows，用户名 HUAWEI，桌面有启动器 C:/Users（dsh-selfmem.log）
+- [441] 用户关注的项目 Agent2API 是本地 AI 路由网关（Rust + Tau（dsh-selfmem.log）
+- [442] 用户明确区分「WorkBuddy 已登录」与「Agent2API 软件」两件事，（dsh-selfmem.log）
+- [443] 诊断运行中 EasyClash 配置未找到，出口不可用，只能走直连；隔离实例启动（dsh-selfmem.log）
+- [444] 用户在做/用 Agent2API 项目：本地 AI 路由网关，Rust + Ta（dsh-selfmem.log）
+- [445] 用户明确澄清过：他问的是 Agent2API 软件本身，不是 WorkBuddy（dsh-selfmem.log）
+- [446] 用户在做 Agent2API 项目：本地 AI 路由网关，把各 AI 客户端登录（dsh-selfmem.log）
+- [447] 用户环境为 Windows（git bash，用户名 HUAWEI），项目位于（dsh-selfmem.log）
+- [448] 用户明确区分「WorkBuddy 客户端登录」与「Agent2API 软件」两件（dsh-selfmem.log）
+- [449] 用户环境为 Windows，用户名 HUAWEI，工作目录 D:/deepsee（dsh-selfmem.log）
+
+## 2026-12-01（318 条）
+- [450] 用户曾澄清「WorkBuddy 已登录」与「Agent2API 软件」是两回事，（dsh-selfmem.log）
+- [451] 用户在本机（Windows，用户名 HUAWEI）开发/调试 Agent2API（dsh-selfmem.log）
+- [452] 用户关注 Agent2API 的账号登录态入库与真实 /v1/chat/comp（dsh-selfmem.log）
+- [453] 用户会明确区分「WorkBuddy 客户端」和「Agent2API 软件」本身，（dsh-selfmem.log）
+- [454] 诊断/隔离实例的配置目录为 D:/deepseek/_diag/ph-3065，（dsh-selfmem.log）
+- [455] 用户对 Agent2API 的验收标准是：登录账号后账号入库，并在隔离实例里跑通（dsh-selfmem.log）
+- [456] 用户正在使用/开发 Agent2API——本地 AI 路由网关（Rust + T（dsh-selfmem.log）
+- [457] 用户环境为 Windows（用户名 HUAWEI），桌面有启动器 /c/User（dsh-selfmem.log）
+- [458] 该环境未找到 EasyClash 配置，出口不可用，网关仅走直连；且启动时账号列（dsh-selfmem.log）
+- [459] 用户在做/使用 Agent2API 项目：本地 AI 路由网关，把各客户端登录态（dsh-selfmem.log）
+- [460] 用户开发环境为 Windows（用户名 HUAWEI），项目/诊断目录在 D:/（dsh-selfmem.log）
+- [461] 用户在做/使用 Agent2API 项目：本地 AI 路由网关，Rust + T（dsh-selfmem.log）
+- [462] 用户明确区分 Agent2API 软件本身与 WorkBuddy 登录态，提问时（dsh-selfmem.log）
+- [463] 用户正在本机（Windows，用户名 HUAWEI，工作目录 D:/deepse（dsh-selfmem.log）
+- [464] 用户明确纠正过：提问对象是 Agent2API 软件本身，不要答成 WorkBu（dsh-selfmem.log）
+- [465] 用户在 D:\deepseek 环境中开发 dsh 插件；该环境装有 dsh-s（dsh-selfmem.log）
+- [466] 用户已创建并注入 tool_toggle 插件（@dsh-external/ds（dsh-selfmem.log）
+- [467] tool_toggle 当前的实际效果：191 个工具中 130 个被隐藏，可见（dsh-selfmem.log）
+- [468] 用户偏好更省 token 的工作方式，倾向精简可见工具集。（dsh-selfmem.log）
+- [469] 用户环境装有 dsh-super-injector（dev_* 工具），本地插件（dsh-selfmem.log）
+- [470] 工作目录为 D:\deepseek，实现检出在 D:\deepseek\reso（dsh-selfmem.log）
+- [471] 本轮采用 danger-full-access 文件策略，并自动批准审批请求（a（dsh-selfmem.log）
+- [472] 已装并生效的插件 dsh-tool-toggle（@dsh-external/d（dsh-selfmem.log）
+- [473] tool_toggle 分组：browser 含 dsh_browser_* 共（dsh-selfmem.log）
+- [474] 运行环境为 D:\deepseek，装有 dsh-super-injector（（dsh-selfmem.log）
+- [475] 从零开发插件的流程：dev_plugin_status → dev_self_t（dsh-selfmem.log）
+- [476] 当前会话审批策略为 never、文件策略 danger-full-access，（dsh-selfmem.log）
+- [477] 已开发并注入插件 @dsh-external/dsh-tool-toggle 0（dsh-selfmem.log）
+- [478] 本机 DSH 实现位于 D:\deepseek\resources\app\ds（dsh-selfmem.log）
+- [479] 用户的运行环境是 D:\deepseek，装有 dsh-super-inject（dsh-selfmem.log）
+- [480] 用户偏好：建新插件优先克隆/借鉴/重构生态已有资源（dsh-external 仓（dsh-selfmem.log）
+- [481] 用户已安装并注入 @dsh-external/dsh-tool-toggle 0（dsh-selfmem.log）
+- [482] 本会话文件策略为 danger-full-access、审批自动放行（appro（dsh-selfmem.log）
+- [483] 工作目录为 D:\deepseek，实现源码 checkout 在 D:\dee（dsh-selfmem.log）
+- [484] 环境装有 dsh-super-injector（dev_* 工具），支持本地插件（dsh-selfmem.log）
+- [485] 已创建并注入插件 @dsh-external/dsh-tool-toggle 0（dsh-selfmem.log）
+- [486] tool_toggle 按 10 个分组管理工具（如 browser 48 个、（dsh-selfmem.log）
+- [487] 用户通过简短「继续」推进任务，偏好直接执行而非反复确认（当前会话为 approv（dsh-selfmem.log）
+- [488] 用户在 D:\deepseek 环境下工作，运行 dsh-super-injec（dsh-selfmem.log）
+- [489] 会话已安装并注入 tool_toggle 插件（D:\deepseek\dsh-（dsh-selfmem.log）
+- [490] tool_toggle 插件已生效：191 个工具中 130 个被隐藏、61 个（dsh-selfmem.log）
+- [491] 用户当前仅以“继续”推进任务，未提出新的偏好或工作方式要求。（dsh-selfmem.log）
+- [492] 本机运行环境为 dsh（工作目录 D:\deepseek，checkout 位于（dsh-selfmem.log）
+- [493] 用户在本会话启用了 danger-full-access 文件策略，批准策略为（dsh-selfmem.log）
+- [494] 已构建并注入本地插件 dsh-tool-toggle（@dsh-external（dsh-selfmem.log）
+- [495] tool_toggle 插件当前已生效：191 个工具中 130 个被隐藏，仅（dsh-selfmem.log）
+- [496] 建插件应优先克隆/借鉴/重构生态已有资源（dsh-external 仓库、已注入（dsh-selfmem.log）
+- [497] 环境中装有 dsh-super-injector（dev_* 工具），可运行时注（dsh-selfmem.log）
+- [498] 已开发并注入 dsh-tool-toggle 插件（D:\deepseek\ds（dsh-selfmem.log）
+- [499] tool_toggle 实际效果：191 个工具中隐藏 130 个、可见 61（dsh-selfmem.log）
+- [500] 当前工作目录 D:\deepseek，实现 checkout 在 D:\deep（dsh-selfmem.log）
+- [501] 用户在 D:\deepseek 环境开发 dsh 插件，插件包存放于 D:\de（dsh-selfmem.log）
+- [502] 用户已通过 dsh-super-injector 注入 tool_toggle（dsh-selfmem.log）
+- [503] tool_toggle 支持按 group 开关工具，共有 10 个分组，例如（dsh-selfmem.log）
+- [504] 用户偏好克隆或重构生态已有资源，参考 dsh-external 仓库和官方 pa（dsh-selfmem.log）
+- [505] 用户在 D:\deepseek 工作，本地实现位于 D:\deepseek\re（dsh-selfmem.log）
+- [506] 用户使用 dsh-super-injector 的 dev_* 工具链做插件开发（dsh-selfmem.log）
+- [507] 已建成并注入 dsh-tool-toggle 插件（@dsh-external/（dsh-selfmem.log）
+- [508] 工具分组共 10 个，含 browser(48)、teams(14)、subag（dsh-selfmem.log）
+- [509] 该会话的政策为 danger-full-access 且审批自动放行（appro（dsh-selfmem.log）
+- [510] 用户在本机搭建了 tool_toggle 插件（位于 D:\deepseek\d（dsh-selfmem.log）
+- [511] 用户环境装有 dsh-super-injector（dev_* 工具），要求新建（dsh-selfmem.log）
+- [512] 当前工作目录是 D:\deepseek，实现代码位于 D:\deepseek\r（dsh-selfmem.log）
+- [513] 用户偏好通过会话中的自然语言指令来控制工具分组，例如「打开 rea 组」「关掉浏（dsh-selfmem.log）
+- [514] 用户的工作目录是 D:\deepseek，dsh 实现代码在 D:\deepse（dsh-selfmem.log）
+- [515] 本环境装有 dsh-super-injector，提供 dev_* 工具，可运行（dsh-selfmem.log）
+- [516] 会话为 danger-full-access 且审批自动放行（approval（dsh-selfmem.log）
+- [517] 已安装并注入插件 dsh-tool-toggle（@dsh-external/d（dsh-selfmem.log）
+- [518] tool_toggle 当前实际生效：191 个工具中隐藏 130 个、可见 6（dsh-selfmem.log）
+- [519] 已开发并注入 dsh-tool-toggle 插件（@dsh-external/（dsh-selfmem.log）
+- [520] 用户的操作风格：只回「继续」推进，期望助手自主完成闭环并汇报已生效的实际状态（而（dsh-selfmem.log）
+- [521] 本环境运行上下文：工作目录 D:\deepseek，实现代码在 D:\deeps（dsh-selfmem.log）
+- [522] 插件开发约定：建新插件优先克隆/借鉴/重构生态已有资源（dsh-external（dsh-selfmem.log）
+- [523] 用户正在 D:\deepseek 环境中使用 dsh-super-injecto（dsh-selfmem.log）
+- [524] 已实现并注入 @dsh-external/dsh-tool-toggle 0.1（dsh-selfmem.log）
+- [525] tool_toggle 的分组方案为 10 组，含 browser(dsh_br（dsh-selfmem.log）
+- [526] 建新插件时用户环境期望优先克隆/借鉴生态已有资源（dsh-external 仓库（dsh-selfmem.log）
+- [527] 用户在 D:\deepseek 环境下使用 dsh-super-injector（dsh-selfmem.log）
+- [528] 用户偏好建新插件时克隆/借鉴/重构生态已有资源（dsh-external 仓库、（dsh-selfmem.log）
+- [529] 用户的工作目录是 D:\deepseek，当前实现 checkout 在 D:\（dsh-selfmem.log）
+- [530] 本机装有 dsh-super-injector（dev_* 工具）可运行时注入本（dsh-selfmem.log）
+- [531] 用户已安装并生效 dsh-tool-toggle 插件（@dsh-externa（dsh-selfmem.log）
+- [532] 本会话沙箱为 danger-full-access，审批请求自动放行（appro（dsh-selfmem.log）
+- [533] 用户的 DSH 环境运行在 Windows，工作目录为 D:\deepseek，（dsh-selfmem.log）
+- [534] 用户环境装有 dsh-super-injector，支持本地插件包运行时注入、热（dsh-selfmem.log）
+- [535] tool_toggle 支持 action=on/off 配合 group、ac（dsh-selfmem.log）
+- [536] host fiber 有时在 reload 后状态显示为 unknown，但可通（dsh-selfmem.log）
+- [537] tool_toggle 插件提供分组开关能力（action=on/off/lis（dsh-selfmem.log）
+- [538] 本机环境装有 dsh-super-injector（dev_* 工具），支持本地（dsh-selfmem.log）
+- [539] 当前工作目录为 D:\deepseek，实现检出位于 D:\deepseek\r（dsh-selfmem.log）
+- [540] 该会话审批自动放行（approval bypass，policy: never）（dsh-selfmem.log）
+- [541] 用户的宿主环境装有 dsh-super-injector，支持在运行时注入、热重（dsh-selfmem.log）
+- [542] 用户已建好插件包 D:\deepseek\dsh-tool-toggle（@ds（dsh-selfmem.log）
+- [543] tool_toggle 按 10 个分组管理工具：browser 48 个、te（dsh-selfmem.log）
+- [544] 用户环境采用 danger-full-access 文件策略，审批请求自动放行（（dsh-selfmem.log）
+- [545] 用户建新插件时，偏好先克隆、借鉴或重构生态中已有的资源（dsh-external（dsh-selfmem.log）
+- [546] 用户环境装有 dsh-super-injector（dev_* 工具），支持任意（dsh-selfmem.log）
+- [547] 用户环境约定：建新插件时优先克隆/借鉴/重构已有生态资源（dsh-externa（dsh-selfmem.log）
+- [548] 已构建并注入插件 @dsh-external/dsh-tool-toggle 0（dsh-selfmem.log）
+- [549] tool_toggle 生效后实际状态：191 个工具中 130 个被隐藏，可见（dsh-selfmem.log）
+- [550] 该会话中审批请求自动放行（approval bypass，policy: nev（dsh-selfmem.log）
+- [551] 用户的 DSH 环境已安装并注入自研插件 dsh-tool-toggle（@ds（dsh-selfmem.log）
+- [552] tool_toggle 已生效：191 个工具中 130 个被隐藏、可见 61（dsh-selfmem.log）
+- [553] 用户的工作目录为 D:\deepseek，实现代码 checkout 在 D:\（dsh-selfmem.log）
+- [554] 本环境约定：建新插件优先克隆/借鉴/重构生态已有资源（dsh-external（dsh-selfmem.log）
+- [555] 用户的工作环境装有 dsh-super-injector，以及 dev_* 系列（dsh-selfmem.log）
+- [556] 用户的工作目录是 D:\deepseek，实现 checkout 位于 D:\d（dsh-selfmem.log）
+- [557] tool_toggle 插件的用法约定：action=on/off 时按 gro（dsh-selfmem.log）
+- [558] 环境约定：创建新插件时优先复用生态已有资源，包括 dsh-external 仓库（dsh-selfmem.log）
+- [559] 用户在 D:\deepseek 环境下工作，运行着 dsh-super-inje（dsh-selfmem.log）
+- [560] 用户已安装并注入 dsh-tool-toggle 插件（D:\deepseek\（dsh-selfmem.log）
+- [561] 用户偏好用自然语言直接操控工具分组（如“打开 rea 组”“关掉浏览器工具”“恢（dsh-selfmem.log）
+- [562] 用户的本地开发环境为 D:\deepseek，当前实现代码位于 D:\deeps（dsh-selfmem.log）
+- [563] 环境中装有 dsh-super-injector（dev_* 工具）；用户期望把（dsh-selfmem.log）
+- [564] 用户创建的插件包为 D:\deepseek\dsh-tool-toggle（包名（dsh-selfmem.log）
+- [565] tool_toggle 插件的实际效果为：191 个工具中隐藏 130 个、可见（dsh-selfmem.log）
+- [566] 当用户只说“继续”时，用户期望助手直接推进正在进行的插件工作，无需再确认后续步骤（dsh-selfmem.log）
+- [567] 用户的 dsh 环境装有 dsh-super-injector（dev_* 工具（dsh-selfmem.log）
+- [568] 用户的 dsh 工作目录是 D:\deepseek，实现签出位于 D:\deep（dsh-selfmem.log）
+- [569] 本会话中文件策略为 danger-full-access、审批自动放行（appr（dsh-selfmem.log）
+- [570] 已安装并注入 @dsh-external/dsh-tool-toggle 0.1（dsh-selfmem.log）
+- [571] 用户在 D:\deepseek 环境下工作，实现 checkout 位于 D:\（dsh-selfmem.log）
+- [572] 用户偏好通过 dsh-super-injector 的 dev_* 工具做插件运（dsh-selfmem.log）
+- [573] 用户已安装并生效 tool_toggle 插件（@dsh-external/ds（dsh-selfmem.log）
+- [574] tool_toggle 的使用约定：action=on/off 配合 group（dsh-selfmem.log）
+- [575] 用户的工作目录是 D:\deepseek，当前实现检出位于 D:\deepsee（dsh-selfmem.log）
+- [576] 用户要求：建新插件优先克隆/借鉴/重构生态已有资源（dsh-external 仓（dsh-selfmem.log）
+- [577] 已完成 tool_toggle 插件（@dsh-external/dsh-too（dsh-selfmem.log）
+- [578] tool_toggle 插件提供 action=on/off/list/rese（dsh-selfmem.log）
+- [579] 已构建并注入 dsh-tool-toggle 插件（包路径 D:\deepsee（dsh-selfmem.log）
+- [580] tool_toggle 插件用法：action=on/off 配 group 开（dsh-selfmem.log）
+- [581] 环境装有 dsh-super-injector（dev_* 工具），插件运行时注（dsh-selfmem.log）
+- [582] 当前工作目录为 D:\deepseek，实现 checkout 在 D:\dee（dsh-selfmem.log）
+- [583] 用户的开发环境是 D:\deepseek，装有 dsh-super-inject（dsh-selfmem.log）
+- [584] 本次会话中文件沙箱策略是 danger-full-access，批准策略为 ne（dsh-selfmem.log）
+- [585] 已经开发并注入了 @dsh-external/dsh-tool-toggle 插（dsh-selfmem.log）
+- [586] 工具开关已生效：191 个工具中 130 个被隐藏、61 个可见，估计每个请求节（dsh-selfmem.log）
+- [587] 本地 Web GUI 地址是 http://127.0.0.1:32440；实现（dsh-selfmem.log）
+- [588] 用户的工作目录是 D:\deepseek，dsh 实现 checkout 在 D（dsh-selfmem.log）
+- [589] 用户所在环境装有 dsh-super-injector（dev_* 工具），约定（dsh-selfmem.log）
+- [590] 已创建并注入 tool_toggle 插件（D:\deepseek\dsh-to（dsh-selfmem.log）
+- [591] 本会话文件策略为 danger-full-access、审批自动通过（appro（dsh-selfmem.log）
+- [592] 用户已开发并注入 dsh-tool-toggle 插件（位于 D:\deepse（dsh-selfmem.log）
+- [593] 用户的当前工作目录为 D:\deepseek，本地实现检出目录为 D:\deep（dsh-selfmem.log）
+- [594] 用户所在环境的文件策略为 danger-full-access，且审批请求自动批（dsh-selfmem.log）
+- [595] 本环境装有 dsh-super-injector（dev_* 工具），本地插件包（dsh-selfmem.log）
+- [596] 建新插件时优先克隆/借鉴/重构生态已有资源（dsh-external 仓库、已注（dsh-selfmem.log）
+- [597] 用户已安装 tool_toggle 插件（D:\deepseek\dsh-too（dsh-selfmem.log）
+- [598] 用户工作目录为 D:\deepseek，实现 checkout 在 D:\dee（dsh-selfmem.log）
+- [599] 用户习惯用简短指令如「继续」来驱动 agent 自主推进任务。（dsh-selfmem.log）
+- [600] 用户的工作目录是 D:\deepseek，dsh 实现源码位于 D:\deeps（dsh-selfmem.log）
+- [601] 用户环境中装有 dsh-super-injector（dev_* 工具），可运行（dsh-selfmem.log）
+- [602] tool_toggle 插件的分组包含 browser（dsh_browser_（dsh-selfmem.log）
+- [603] 会话中审批自动放行（approval policy: never），文件策略为（dsh-selfmem.log）
+- [604] 用户在 D:\deepseek 工作，实现代码位于 D:\deepseek\re（dsh-selfmem.log）
+- [605] 用户环境装有 dsh-super-injector，偏好通过 dev_* 工具做（dsh-selfmem.log）
+- [606] 已成功开发并注入 tool_toggle 插件（D:\deepseek\dsh-（dsh-selfmem.log）
+- [607] tool_toggle 使用方式：action=on/off+group 开关分（dsh-selfmem.log）
+- [608] 用户会话审批策略为 never（自动批准、无提示），文件策略为 danger-f（dsh-selfmem.log）
+- [609] 用户在 D:\deepseek 环境下工作，已安装并生效自定义插件 dsh-to（dsh-selfmem.log）
+- [610] tool_toggle 插件当前实际状态：191 个工具中 130 个被隐藏，仅（dsh-selfmem.log）
+- [611] tool_toggle 支持 action=on/off/list/reset，（dsh-selfmem.log）
+- [612] 用户在本机 D:\deepseek 环境工作，装有 dsh-super-inje（dsh-selfmem.log）
+- [613] 建新插件时应优先克隆/借鉴/重构生态已有资源（dsh-external 仓库、已（dsh-selfmem.log）
+- [614] 当前会话文件策略为 danger-full-access 且审批自动放行，可自由（dsh-selfmem.log）
+- [615] 用户环境安装了 dsh-super-injector，提供 dev_* 插件注入（dsh-selfmem.log）
+- [616] 用户会话启用了 danger-full-access 文件策略与审批自动放行（a（dsh-selfmem.log）
+- [617] 已固化成果：tool_toggle 插件（D:\deepseek\dsh-too（dsh-selfmem.log）
+- [618] 环境约定：新建插件应优先克隆/借鉴重构 dsh-external 仓库、已注入插（dsh-selfmem.log）
+- [619] tool_toggle 的使用方式为会话内自然语言指令映射到 action=on（dsh-selfmem.log）
+- [620] 用户的工作目录是 D:\deepseek，实现代码位于 D:\deepseek\（dsh-selfmem.log）
+- [621] 环境装有 dsh-super-injector（dev_* 工具），要求建新插件（dsh-selfmem.log）
+- [622] 本会话审批自动通过（approval policy: never），文件策略为（dsh-selfmem.log）
+- [623] 用户在 D:\deepseek 目录下开发，工作目录为 D:\deepseek，（dsh-selfmem.log）
+- [624] 环境装有 dsh-super-injector（dev_* 工具），支持插件运行（dsh-selfmem.log）
+- [625] 已开发并注入 @dsh-external/dsh-tool-toggle 0.1（dsh-selfmem.log）
+- [626] tool_toggle 支持 action=on/off/list/reset（dsh-selfmem.log）
+- [627] 本会话审批自动通过（approval bypass，policy: never）（dsh-selfmem.log）
+- [628] dsh-tool-toggle 插件（@dsh-external/dsh-too（dsh-selfmem.log）
+- [629] tool_toggle 用法约定：action=on/off 按 group 开（dsh-selfmem.log）
+- [630] 用户自建并注入了 tool_toggle 插件（位于 D:\deepseek\d（dsh-selfmem.log）
+- [631] 工具分组方案共 10 组：browser 覆盖 dsh_browser_*（48（dsh-selfmem.log）
+- [632] 用户偏好用自然语言直接操作插件（如“打开 rea 组”“关掉浏览器工具”），而非（dsh-selfmem.log）
+- [633] 工作环境约定：建新插件优先克隆/借鉴/重构生态已有资源（dsh-external（dsh-selfmem.log）
+- [634] 用户环境装有 dsh-super-injector，支持本地插件运行时注入（de（dsh-selfmem.log）
+- [635] 用户已安装并生效 tool_toggle 插件（包路径 D:\deepseek\（dsh-selfmem.log）
+- [636] 工作目录为 D:\deepseek，实现代码检出在 D:\deepseek\re（dsh-selfmem.log）
+- [637] 该会话文件策略为 danger-full-access，审批策略为 never（（dsh-selfmem.log）
+- [638] tool_toggle 插件按 10 个分组管理工具开关（如 browser 4（dsh-selfmem.log）
+- [639] 用户已注入 tool_toggle 插件（@dsh-external/dsh-t（dsh-selfmem.log）
+- [640] tool_toggle 的操作接口为 action=on/off（配 group（dsh-selfmem.log）
+- [641] 本环境装有 dsh-super-injector，支持任意本地插件运行时注入、热（dsh-selfmem.log）
+- [642] 用户在 D:\deepseek 环境下工作，实现代码位于 D:\deepseek（dsh-selfmem.log）
+- [643] 环境装有 dsh-super-injector（dev_* 工具），可运行时注入（dsh-selfmem.log）
+- [644] 用户已安装并生效 tool_toggle 插件（D:\deepseek\dsh-（dsh-selfmem.log）
+- [645] 在本会话中审批自动放行（approval policy: never），文件策略（dsh-selfmem.log）
+- [646] 用户在 D:\deepseek 下维护一个自研插件 dsh-tool-toggl（dsh-selfmem.log）
+- [647] 用户工作目录为 D:\deepseek，实现代码检出在 D:\deepseek\（dsh-selfmem.log）
+- [648] 本环境装有 dsh-super-injector（dev_* 工具），支持任意本（dsh-selfmem.log）
+- [649] 会话的审批策略为 never（自动批准、无审批弹窗），文件策略为 danger-（dsh-selfmem.log）
+- [650] tool_toggle 的 10 个分组覆盖情况包括：browser 覆盖 ds（dsh-selfmem.log）
+- [651] 用户在 D:\deepseek 工作，已通过 dsh-super-injecto（dsh-selfmem.log）
+- [652] tool_toggle 插件当前实际效果：191 个工具中 130 个被隐藏、6（dsh-selfmem.log）
+- [653] 环境中装有 dsh-super-injector，可用 dev_* 工具在运行时（dsh-selfmem.log）
+- [654] 工作目录为 D:\\deepseek，实现代码检出目录为 D:\\deepsee（dsh-selfmem.log）
+- [655] 文件策略为 danger-full-access，本次会话的审批请求已自动授予（（dsh-selfmem.log）
+- [656] 已创建并注入插件包 D:\\deepseek\\dsh-tool-toggle（（dsh-selfmem.log）
+- [657] 启动插件闭环的体验路径为 dev_plugin_status → dev_sel（dsh-selfmem.log）
+- [658] 用户在 D:\deepseek 环境使用 dsh-super-injector（（dsh-selfmem.log）
+- [659] 用户偏好建新插件时优先克隆/借鉴/重构生态已有资源（dsh-external 仓（dsh-selfmem.log）
+- [660] tool_toggle 插件已固化 10 个工具分组（含 browser 48（dsh-selfmem.log）
+- [661] 用户当前工作环境：dsh-super-injector 已安装，可通过 dev_（dsh-selfmem.log）
+- [662] 用户构建并注入了 dsh-tool-toggle 插件（包位于 D:\deeps（dsh-selfmem.log）
+- [663] 用户正在 D:\deepseek 工作目录下开发/使用 dsh 插件生态，已注入（dsh-selfmem.log）
+- [664] tool_toggle 已生效：191 个工具中 130 个被移动到后侧，可见工（dsh-selfmem.log）
+- [665] tool_toggle 的调用方式：action=on/off 配 group（dsh-selfmem.log）
+- [666] 该环境装有 dsh-super-injector（dev_* 工具），插件可运行（dsh-selfmem.log）
+- [667] 用户在 D:\deepseek 环境下工作，本机装有 dsh-super-inj（dsh-selfmem.log）
+- [668] 用户已部署自研插件 @dsh-external/dsh-tool-toggle（dsh-selfmem.log）
+- [669] tool_toggle 的实测效果：191 个工具中 130 个被隐藏，可见工具（dsh-selfmem.log）
+- [670] tool_toggle 的调用语法：action=on/off/list/res（dsh-selfmem.log）
+- [671] 用户工作方式偏好：建新插件优先克隆/借鉴/重构生态已有资源（dsh-extern（dsh-selfmem.log）
+- [672] 用户在 D:\deepseek 工作目录下开发，本地装 dsh-super-in（dsh-selfmem.log）
+- [673] 用户的会话配置为 danger-full-access 文件策略且审批自动通过（（dsh-selfmem.log）
+- [674] 用户已开发并注入 tool_toggle 插件（包路径 D:\deepseek\（dsh-selfmem.log）
+- [675] tool_toggle 的 10 个分组包括 browser(48)、teams（dsh-selfmem.log）
+- [676] 环境偏好：建新插件优先克隆/借鉴/重构生态已有资源（dsh-external 仓（dsh-selfmem.log）
+- [677] 本环境装有 dsh-super-injector，提供 dev_* 工具，支持本（dsh-selfmem.log）
+- [678] 建新插件时应优先克隆、借鉴或重构生态中已有的资源（dsh-external 仓库（dsh-selfmem.log）
+- [679] 已完成 dsh-tool-toggle 插件（包路径 D:\deepseek\d（dsh-selfmem.log）
+- [680] 本会话中审批请求会自动通过（approval bypass，policy: ne（dsh-selfmem.log）
+- [681] 用户的本地插件开发工作目录是 D:\deepseek，实现代码 checkout（dsh-selfmem.log）
+- [682] 用户已构建并注入 @dsh-external/dsh-tool-toggle 0（dsh-selfmem.log）
+- [683] tool_toggle 插件支持 action=on/off/list/rese（dsh-selfmem.log）
+- [684] 用户希望建新插件时优先克隆/借鉴/重构生态已有资源（dsh-external 仓（dsh-selfmem.log）
+- [685] 用户正在开发/维护本地插件 tool_toggle（包路径 D:\deepsee（dsh-selfmem.log）
+- [686] 用户的工作目录是 D:\deepseek，dsh 实现代码签出在 D:\deep（dsh-selfmem.log）
+- [687] 本环境装有 dsh-super-injector（dev_* 工具），可运行时注（dsh-selfmem.log）
+- [688] 当前会话文件策略为 danger-full-access，审批自动通过（appr（dsh-selfmem.log）
+- [689] 用户在 D:\deepseek 使用 dsh 环境（dsh-super-inje（dsh-selfmem.log）
+- [690] 已开发并注入 tool_toggle 插件（包路径 D:\deepseek\ds（dsh-selfmem.log）
+- [691] 用户要求新建插件优先克隆/借鉴生态已有资源（dsh-external 仓库、已注（dsh-selfmem.log）
+- [692] 工作目录为 D:\deepseek，实现代码位于 D:\deepseek\res（dsh-selfmem.log）
+- [693] 本环境装有 dsh-super-injector（dev_* 工具），支持本地插（dsh-selfmem.log）
+- [694] 已开发并注入插件 tool_toggle（@dsh-external/dsh-t（dsh-selfmem.log）
+- [695] 用户的工作目录是 D:\deepseek，实现代码检出位于 D:\deepsee（dsh-selfmem.log）
+- [696] 该环境装有 dsh-super-injector，支持在运行时注入任意本地插件包（dsh-selfmem.log）
+- [697] 创建新插件时，优先复用生态资源（dsh-external 仓库、已注入插件、官方（dsh-selfmem.log）
+- [698] dsh-tool-toggle 按 group 分组管理工具（包括 browse（dsh-selfmem.log）
+- [699] 用户在 D:\deepseek 环境下开发 dsh 插件，已完成 dsh-too（dsh-selfmem.log）
+- [700] 用户环境装有 dsh-super-injector，支持运行时注入本地插件包（工（dsh-selfmem.log）
+- [701] 用户的 D:\deepseek 工作环境为 danger-full-access（dsh-selfmem.log）
+- [702] tool_toggle 插件按分组（browser/teams/subagent（dsh-selfmem.log）
+- [703] 已构建并注入 dsh-tool-toggle 插件（@dsh-external/（dsh-selfmem.log）
+- [704] 本会话审批全自动放行（approval bypass，policy: never（dsh-selfmem.log）
+- [705] 已开发并注入 dsh-tool-toggle 插件（包路径 D:\deepsee（dsh-selfmem.log）
+- [706] dsh-tool-toggle 提供 tool_toggle 工具，action（dsh-selfmem.log）
+- [707] 用户当前工作目录为 D:\deepseek，实现 checkout 为 D:\d（dsh-selfmem.log）
+- [708] 用户工作目录为 D:\deepseek，本机 dsh 实现检出在 D:\deep（dsh-selfmem.log）
+- [709] 本环境装有 dsh-super-injector（dev_* 工具），可在运行时（dsh-selfmem.log）
+- [710] 用户环境中已注入并生效自研插件 dsh-tool-toggle（@dsh-ext（dsh-selfmem.log）
+- [711] tool_toggle 的操作为 action=on/off/list/rese（dsh-selfmem.log）
+- [712] reload 后 host fiber 状态可能显示 unknown，但以 to（dsh-selfmem.log）
+- [713] 用户正在开发一个名为 tool_toggle 的本地插件（位于 D:\deeps（dsh-selfmem.log）
+- [714] tool_toggle 使 191 个工具中的 130 个隐藏、61 个可见，每（dsh-selfmem.log）
+- [715] 本环境通过 dsh-super-injector 的 dev_* 工具注入插件；（dsh-selfmem.log）
+- [716] 用户正在开发/使用 dsh-tool-toggle 插件（路径 D:\deeps（dsh-selfmem.log）
+- [717] 用户的工作目录是 D:\deepseek，实现代码在 D:\deepseek\r（dsh-selfmem.log）
+- [718] 用户让多个工具保持隐藏，以减少上下文长度：当前 191 个工具中隐藏了 130（dsh-selfmem.log）
+- [719] tool_toggle 按分组组织工具，已知分组有 browser(48)、te（dsh-selfmem.log）
+- [720] 用户已在 D:\deepseek\dsh-tool-toggle 创建并注入了（dsh-selfmem.log）
+- [721] tool_toggle 当前生效状态：191 个工具中隐藏 130 个、可见 6（dsh-selfmem.log）
+- [722] tool_toggle 的分组覆盖：browser（dsh_browser_*，（dsh-selfmem.log）
+- [723] 用户偏好用自然语言在会话中操作工具开关（如“打开 rea 组”“关掉浏览器工具”（dsh-selfmem.log）
+- [724] 用户的本地环境装有 dsh-super-injector（dev_* 工具），可（dsh-selfmem.log）
+- [725] 用户的工作目录是 D:\deepseek，实现代码 checkout 位于 D:（dsh-selfmem.log）
+- [726] 当前会话的文件策略为 danger-full-access，approval p（dsh-selfmem.log）
+- [727] 用户已实现并注入 tool_toggle 插件（@dsh-external/ds（dsh-selfmem.log）
+- [728] tool_toggle 支持 action=on 或 off 并指定 group（dsh-selfmem.log）
+- [729] 用户的工作环境装有 dsh-super-injector（dev_* 工具），支（dsh-selfmem.log）
+- [730] 用户当前工作目录为 D:\deepseek，实现检出的代码位于 D:\deeps（dsh-selfmem.log）
+- [731] 用户已安装并注入 tool_toggle 插件（包路径为 D:\deepseek（dsh-selfmem.log）
+- [732] tool_toggle 插件分为 10 个分组（browser、teams、su（dsh-selfmem.log）
+- [733] 建立新插件时，应优先克隆、借鉴或重构生态中已有资源（dsh-external 仓（dsh-selfmem.log）
+- [734] 用户的本地环境装有 dsh-super-injector（dev_* 工具），任（dsh-selfmem.log）
+- [735] 工作目录为 D:\deepseek，实现源码检出在 D:\deepseek\re（dsh-selfmem.log）
+- [736] 建新插件应优先克隆/借鉴/重构生态已有资源（dsh-external 仓库、已注（dsh-selfmem.log）
+- [737] 用户已有一个可用的 tool_toggle 插件位于 D:\deepseek\d（dsh-selfmem.log）
+- [738] tool_toggle 支持 action=on/off group、list、（dsh-selfmem.log）
+- [739] 用户的工作目录是 D:\deepseek，实现代码检出于 D:\deepseek（dsh-selfmem.log）
+- [740] 本会话的文件策略是 danger-full-access，审批被自动放行（app（dsh-selfmem.log）
+- [741] 用户在 D:\deepseek 环境下工作，装有 dsh-super-injec（dsh-selfmem.log）
+- [742] 用户已安装并注入插件 dsh-tool-toggle（@dsh-external（dsh-selfmem.log）
+- [743] tool_toggle 生效结果：191 个工具中隐藏 130 个、可见 61（dsh-selfmem.log）
+- [744] 当前会话审批策略为 never（自动授予、无审批弹窗），文件策略为 danger（dsh-selfmem.log）
+- [745] 用户当前的工作目录是 D:\deepseek，dsh 实现源码位于 D:\dee（dsh-selfmem.log）
+- [746] 用户环境中装有 dsh-super-injector（dev_* 工具），可在运（dsh-selfmem.log）
+- [747] 用户环境偏好是优先克隆、借鉴已有生态资源（dsh-external 仓库、已注入（dsh-selfmem.log）
+- [748] 用户已安装并启用 tool_toggle 插件（@dsh-external/ds（dsh-selfmem.log）
+- [749] 该会话的审批策略为 never、自动放行，文件策略为 danger-full-a（dsh-selfmem.log）
+- [750] 用户的 dsh 工作目录为 D:\deepseek，当前实现检出位于 D:\de（dsh-selfmem.log）
+- [751] 用户已安装并注入自建插件 @dsh-external/dsh-tool-togg（dsh-selfmem.log）
+- [752] tool_toggle 生效后：191 个工具中 130 个隐藏、61 个可见，（dsh-selfmem.log）
+- [753] 用户要求建新插件时优先克隆/借鉴/重构生态已有资源（dsh-external、已（dsh-selfmem.log）
+- [754] tool_toggle 分为 10 个 group，含 browser(48)、（dsh-selfmem.log）
+- [755] 用户在 Windows 上开发 D:\deepseek 下的 dsh 插件系统（（dsh-selfmem.log）
+- [756] 用户要求最终回复必须给出实际测试结果和明确结论（例如「这次热重载会不会再崩」），（dsh-selfmem.log）
+- [757] 用户要求回复中不得泄漏原始工具调用标记（如 <tool_toggle>/<ops（dsh-selfmem.log）
+- [758] 用户习惯用交接文档跨会话传递上下文，旧上下文归档在 D:\deepseek\.d（dsh-selfmem.log）
+- [759] 用户的项目根目录是 D:\deepseek，dsh-tool-toggle 插件（dsh-selfmem.log）
+- [760] 用户正在把 dsh-context-bridge 重命名为 @fller/dsh（dsh-selfmem.log）
+- [761] 用户要求回复必须给出实际测试结果和明确结论（例如“这次热重载会不会再崩”），且不（dsh-selfmem.log）
+- [762] 用户使用交接文档机制：旧上下文归档到 D:\deepseek\.dsh-arch（dsh-selfmem.log）
+- [763] 用户环境为 Windows，使用 PowerShell 脚本（如 D:\deep（dsh-selfmem.log）
+- [764] 用户在 D:\deepseek 维护 dsh 插件项目（dsh-tool-tog（dsh-selfmem.log）
+- [765] 用户习惯用「交接文档」跨会话传递上下文，文档内含归档 JSON 路径、事件序号定（dsh-selfmem.log）
+- [766] 用户要求最终回复必须给出实际测试结果和明确结论（如「这次热重载会不会再崩」），不（dsh-selfmem.log）
+- [767] 本地 link 依赖的插件包采用 @fller/ 作用域命名约定（如 dsh-c（dsh-selfmem.log）
+
+## 2026-12-02（28 条）
+- [768] 用户自述是网络安全/漏洞挖掘的纯小白，完全依赖助手指导（dsh-selfmem.log）
+- [769] 用户已在补天(butian.net)完成实名注册并通过平台规则考核（dsh-selfmem.log）
+- [770] 用户有一个白盒审计SOP项目位于 D:\openclaw-data\agents（dsh-selfmem.log）
+- [771] 用户有可用代理，可访问外网/GitHub（dsh-selfmem.log）
+- [772] 用户期望助手给出具体可执行的操作步骤（如注册入口在哪），而非泛泛建议（dsh-selfmem.log）
+- [773] 用户自述是安全/漏洞挖掘方面的纯小白，明确说「完全靠你，啥都不会」，期望助手全程（dsh-selfmem.log）
+- [774] 用户已在补天平台完成实名注册并通过白帽考核（首次考核错 1 题）（dsh-selfmem.log）
+- [775] 用户有可用代理，能访问 GitHub 等外网资源（dsh-selfmem.log）
+- [776] 用户的白盒审计项目路径为 D:\openclaw-data\agents\sha（dsh-selfmem.log）
+- [777] 用户认为企业 SRC（尤其奇安信系，补天老东家）不靠谱，倾向从补天公益 SRC（dsh-selfmem.log）
+- [778] 用户自述是安全/漏洞挖掘领域的纯小白，完全依赖助手操作（dsh-selfmem.log）
+- [779] 用户已在补天平台完成实名注册，约定只在平台划定的域名范围内测试（dsh-selfmem.log）
+- [780] 用户有可用代理，可访问 GitHub 等外网资源（dsh-selfmem.log）
+- [781] 用户的白盒审计项目位于 D:\openclaw-data\agents\shar（dsh-selfmem.log）
+- [782] 用户期望出现异常时先查清根因再继续，而不是跳过问题（dsh-selfmem.log）
+- [783] 用户自述是纯小白，漏洞挖掘完全依赖我指导，需给出具体可执行步骤而非仅指路（dsh-selfmem.log）
+- [784] 用户已实名注册补天/漏洞盒子，约定只在平台划定的域名范围内测试，不越界探测（dsh-selfmem.log）
+- [785] 用户自述是安全/漏洞挖掘的纯小白，完全依赖助手指导操作（dsh-selfmem.log）
+- [786] 用户已在补天平台完成实名注册，并通过白帽规则考核（首次考核错1题）（dsh-selfmem.log）
+- [787] 用户有一个白盒审计项目位于 D:\openclaw-data\agents\sh（dsh-selfmem.log）
+- [788] 用户对抖音等平台宣传的「挖漏洞赚钱」持怀疑态度，想验证是否为骗局（dsh-selfmem.log）
+- [789] 用户自述是安全/SRC 领域的纯小白，完全依赖助手指导操作（dsh-selfmem.log）
+- [790] 用户已在补天平台完成实名注册并通过了平台规则考核（首题答错）（dsh-selfmem.log）
+- [791] 用户有一个白盒审计 SOP 项目，路径为 D:\openclaw-data\ag（dsh-selfmem.log）
+- [792] 用户认为补天公益 SRC 项目里没什么可挖的，且不信任企业 SRC（视奇安信为补（dsh-selfmem.log）
+- [793] 用户自述是纯小白，完全依赖助手指导操作（dsh-selfmem.log）
+- [794] 用户已在补天平台（butian.net）实名注册并通过白帽考核（dsh-selfmem.log）
+- [795] 用户认为补天公益SRC项目大厅内容稀少、企业SRC（奇安信系）不靠谱（dsh-selfmem.log）
+
+## 2026-12-03（22 条）
+- [796] 用户是安全/漏洞挖掘领域的纯新手，明确表示「完全靠你」，需要助手手把手指导（dsh-selfmem.log）
+- [797] 用户已在补天平台完成实名注册，并确定只在平台划定的授权域名内测试（dsh-selfmem.log）
+- [798] 用户希望助手给出具体可执行的操作指引（如具体在哪注册），而非泛泛建议（dsh-selfmem.log）
+- [799] 用户有本地项目 D:\openclaw-data\agents\shared\S（dsh-selfmem.log）
+- [800] 用户具备可用代理，可访问 GitHub 等外网资源（dsh-selfmem.log）
+- [801] 用户是网络安全/漏洞挖掘的纯新手，自称「纯纯小白，完全靠你」（dsh-selfmem.log）
+- [802] 用户已在补天平台完成实名注册，并通过白帽规则考核（首次考核有一题答错，重考后通过（dsh-selfmem.log）
+- [803] 用户本地有白盒审计项目：D:\openclaw-data\agents\shar（dsh-selfmem.log）
+- [804] 用户有可用的网络代理（dsh-selfmem.log）
+- [805] 用户期望直接给出可执行的具体步骤（如在哪注册、怎么操作），而不是抽象建议（dsh-selfmem.log）
+- [806] 用户是网络安全/漏洞挖掘的纯新手，自称「纯纯小白，完全靠你」，需要助手给出可直接（dsh-selfmem.log）
+- [807] 用户已在补天平台完成实名注册，并接受只在平台划定域名内测试的授权边界（dsh-selfmem.log）
+- [808] 用户有可用代理，可借此访问 GitHub 等受限站点（dsh-selfmem.log）
+- [809] 用户使用 Windows 环境，桌面目录为 D:\桌面\，技能包下载在 D:\B（dsh-selfmem.log）
+- [810] 用户是安全/漏洞赏金领域的纯小白，明确表示完全依赖助手操作与指导（dsh-selfmem.log）
+- [811] 用户已在补天(butian.net)完成实名注册并通过白帽考核，首次考核错1题（dsh-selfmem.log）
+- [812] 用户期望助手直接代劳或给出可执行步骤，而非仅告知去哪里注册/自己动手（dsh-selfmem.log）
+- [813] 用户自述是漏洞挖掘/SRC 的纯小白，完全依赖助手指导操作（dsh-selfmem.log）
+- [814] 用户已在补天(butian.net)完成实名注册并通过平台考核，同意只在平台划定（dsh-selfmem.log）
+- [815] 用户的目标是验证抖音等平台宣传的「挖漏洞赚钱」是否靠谱，并尝试通过 SRC 实际（dsh-selfmem.log）
+- [816] 用户自述是纯小白，挖洞/安全测试完全依赖助手指导（dsh-selfmem.log）
+- [817] 用户已实名注册补天/漏洞盒子账号，并完成平台规则考核（dsh-selfmem.log）
+
+## 2026-12-09（3 条）
+- [818] 冒烟：dsh-memory 数据层可用（smoke-20261209）
+- [819] 冒烟：dsh-memory 数据层可用（2026-12-09 重建验证）（smoke-20261209）
+- [820] 冒烟：星云记忆 host 侧可用（smoke-20261209）
+
+## 2026-12-10（1 条）
+- [821] 星云记忆插件连通性验证：nebula 工具可执行，面板 API /dsh-memory/api/stats 可读（本次会话 m00001 排障）
+
+## 2026-12-11（1 条）
+- [822] patch 通道装配的插件（如 dsh-memory）不能用 super-injector 的 dev_reload_package 热重载：会把 fiber 变成 disposed 且 client section 丢失；正确做法走 plugin_manager set_plugin 禁用再启用，或冷启动。（本次会话 星云记忆排障 m00001 起）
+
+## 2026-12-12（9 条）
+- [823] dsh-model-autopilot 已废弃，不再用于模型选择；不要再把它当成会话模型路由的活跃组件（用户 2026-12-12 明确告知）
+- [824] Windows 上官方 tool-bash（@WorkBuddy-ai/dsh-tool-bash）的禁用条件是 process.platform === 'win32'，属宿主包硬禁用，super-injector 的 dev_* 改不了；本机需要 shell 时只能走 tool-pwsh 或注入自建 shell 插件。（session 星云记忆排障 2026-12-12 m00110 插件面板截图）
+- [825] dsh-tool-toggle 的 groupGate 报错根因是 ctx.provide('groupGate', ...) 裸注册：返回的 disposer 未接收、未包 ctx.effect，fiber dispose 时服务名不回收，下次 apply 报 "service groupGate has been registered"；修法是把 ctx.provide 包进 ctx.effect(() => ..., 'label')。（session 星云记忆排障 2026-12-12 m00101）
+- [826] injector 插件重装要清干净时，dev_uninject_plugin match=<包名> 会同时卸掉重复 entry、删 junction、清 registry 与 client 模块表；随后 dev_inject_plugin dir=<包目录> 重注入即可，比 dev_reload_package 更适合 patch 通道插件。（session 星云记忆排障 2026-12-12 m00093）
+- [827] dsh-memory 面板 API 契约：检索用 /dsh-memory/api/search?query=xxx（参数名是 query，写成 q 返回 "search 需要 query"）；最新列表 /dsh-memory/api/list?n=N 返回 {ok,total,items}，可直接看最后几条事实。（session 星云记忆排障 2026-12-12 m00080）
+- [828] dsh-tool-toggle 的 groupGate 注册在 src/index.ts:681-682 使用的是「(ctx as unknown as {provide:...}).provide('groupGate', {...})」强转写法，不是 ctx.provide(...) 直调；改写脚本若用 ctx.provide( 或 provide: (name: string...) 作锚点都会匹配失败，应按 groupGate 字符串定位再回溯整块。（session 星云记忆排障 2026-12-12 m00235）
+- [829] 改 dsh 插件源码定位块时不要用「首次命中 groupGate 字符串」当锚点：src/index.ts:235 的注释里也含 groupGate，会被错配。应匹配 `\.provide\(` 加 groupGate 组合，或直接按已知行号加人工核对。（session 星云记忆排障 2026-12-12 m00245）
+- [830] groupGate 裸注册已修复并验证：src/index.ts 682-687 改为 ctx.effect(() => provideFn('groupGate', {...}), 'dsh-tool-toggle: groupGate service')，npm run build + node --check 通过，dev_uninject_plugin + dev_inject_plugin 后新 entry 97ef9de9 为 active，无 "has been registered" 报错。（session 星云记忆排障 2026-12-12 m00266）
+- [831] dsh-memory 复盘 round 计数目前是内存态，重启清零；持久化方案是落到 D:\dsh-plugins\dsh-memory\data\review-state.json，读写包一层 loadReviewState/saveReviewState，但需要 tool-fs 才能改 lib/index.js。tool-fs/tool-pwsh/tool-bash 在 loader 中均为 [no-fiber][disabled]。（session 星云记忆排障 2026-12-12 m00286）
+
+## 2026-12-13（2 条）
+- [832] 星云记忆(dsh-memory)写入故障根因：DSH host 进程以 Low 完整性运行，D:\dsh-plugins 树为 Medium 完整性 → 插件写 data/facts.jsonl 全部 EPERM。修复(2026-12-13)：包已迁到 profiles/desktop/node_modules/dsh-memory（用户目录 Low 可写），facts 831 条原样迁移。（session 星云记忆排障 2026-12-13 m00132）
+- [833] dshmarket 排查结论（DSH 0.3.0-rc.1，Windows desktop）：1.69.0 不装配是版本太旧，升 1.88.1 后 loader entry [active] dsh-market 恢复、/dsh-market/* 路由挂载——服务端 OK。2. UI 仍不可见的根因：市场 client half 依赖宿主客户端服务 settingsScope（ctx.inject(["settingsScope"], scoped => scoped.slots.inject("settings.plugin.item",...))），0.3.0 的 app.asar 全量 node_modules 里 settingsScope 零命中；0.3.0 的 dsh-client-ui-settings 提供服务名 settings（插槽 settings.general.item 等），且宿主新增 dsh-client-ui-plugin-market——市场页签契约整体迁移，client half 需按新插槽改造。Issue: dsh-market/dsh-market#1400。3. modlens 智谱 glm-4v-flash 免费档 max_tokens 上限 1024，整页截图转录必截断；定向小问题可直连 API 读。（session lead 2026-12-13 dshmarket 排查）
