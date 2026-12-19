@@ -41,3 +41,9 @@
 - 插件 name 常量必须等于 package.json name（scoped 名不匹配 → loader entry 名错位 → hasActiveEntry 永远 false）；repo 裸导入 @deepseek-ai/schemastery 需在 repo node_modules 建 junction 指向 profile 包。
 - 注入器 loader.create 不抛异步 fiber 失败：排查 = apply 外包 try/catch + appendFileSync 落盘错误原文（唯一可见来源）。
 - git push Connection reset 但浏览器能开 GitHub = 系统代理（127.0.0.1:31181）没被 git/curl/node 继承：仓库 config 写 http/https.proxy 或 -c http.proxy=...；gh 必须设 $env:HTTPS_PROXY（不读注册表）；PowerShell 5.1 不支持 &&。
+
+## 2026-12-19 已知坑（台账数据契约）
+
+- 绕过 `nebula add` 直接 append 裸行写 `data/facts.jsonl` 会静默破坏数据契约：①`tags` 写成逗号分隔字符串 → `nebula search` 整个抛 `TypeError: (r.tags || []).some is not a function`，`nebula stats` 把标签按字符拆散；②`id` 写成 `f-p8-NaN` 这类非数字/字面量 NaN → id 重复、索引出现同名条目、`nextId` 取不到。修复 = lib/index.js 的 `normalizeTags()` 归一（数组/逗号字符串/空值三态）+ `scripts/repair-facts.mjs` 清理既有坏数据（写前备份、写后读回校验）。
+- `consolidate` 现在双写：包根 `INDEX.md` 为权威、`data/INDEX.md` 为副本（内容一致）；索引正文生成在 `buildIndexBody()`，被测试直接覆盖。
+- 写台账的唯一正确入口是 `nebula add`（或受限会话里的 run_code 文件通道，且必须自行保证 {id:递增数字, ts:ISO, text, source, tags:数组}）；修复后自检顺序：id 数字且唯一 → ts/source 齐全 → tags 是数组 → 非流水账 → 与既有事实不重复（先 search）。
