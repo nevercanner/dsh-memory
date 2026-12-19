@@ -1,6 +1,6 @@
 # 记忆索引（consolidate 自动生成，勿手改）
 
-> 共 940 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
+> 共 941 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
 
 ## 2026-11-23（4 条）
 - [1] ~/.dsh/AGENTS.md 会在文件加载后发生变化；出现更新提醒时，应以提（dsh-selfmem.log）
@@ -955,7 +955,7 @@
 - [910] 在《禹图·归墟》loop跑章管线中，机器 run_chapter_check exit0/FAIL0 只代表客观底座通过；门禁判词可因写前口径项（如期限来源实证）退回，写手须实读门禁 §四并只做最小必要修订，回执如实报 bytes/MD5/逐块状态，不宣称晋级。（本会话 ch130 第②棒及退回补证）
 - [911] loop跑章群协作只用 pipeline_say / pipeline_report；pipeline_report 必须挂在原写作 taskId 上，群消息 @管线维护 用 pipeline_say；写手不得 dsh_bus_send 私信、不得 promote/commit。（本会话 ch130 群协作规则）
 
-## 2026-12-19（27 条）
+## 2026-12-19（28 条）
 - [912] PTC 会话里非 run_code 工具顶层调用报 unknown tool，不是 toggle 失效：dsh-tools restrict() 只收窄 global 继承层（lib/index.js:453-467），own 层豁免；PTC 执行器把顶层调用折叠到 run_code，工具在程序绑定通道里存在但不可直接调用。（session-f59b0b96 PTC 根因核查（2026-12-19））
 - [913] tool-toggle 会话级 scope=session 的 extra 跨回合边界存活（实测：dsh_bus_reply/dsh_bus_send/skill 会话 on 后多轮仍在）；之前「skill 会话级没跨边界」的 FAIL 结论不成立，是当时测试条件问题。（session-f59b0b96 判别实验（2026-12-19））
 - [914] nebula 工具注册在 dsh-memory/lib/index.js:156（ctx.tools.register 全局层，无 when 条件）；但 PTC 会话的 inherited 视图不含它，on nebula 只记账不出现在 visible——该会话里 nebula 不在 restrictable 面。（session-f59b0b96 nebula 核查（2026-12-19））
@@ -983,6 +983,7 @@
 - [931] dsh-tool-toggle 排查记录（session-799e6ab0）：dsh-super-injector 的 self-heal.log 只有 watch-dangling（selftest-runner），没有 tool-toggle 重载记录 → 改插件后长期没生效，不等价于改错了；重编译或触发 reload 后新版本才出现。profile node_modules/dsh-tool-toggle 是指向 D:/桌面/_audit/repos/dsh-tool-toggle 的符号链接，编译直接更新已安装 lib。调试期临时诊断（_trace.log/_call.log/_boot.log + createRequire 注入）必须删干净再编译；删后 lib 与 src 均不含 _trace。（session-799e6ab0-7351-4038-a5a8-6571855b4d4f）
 - [939] 【台账数据规范】dsh-memory data/facts.jsonl 每行必须是 {id:唯一递增数字, ts:ISO8601, text:非空, source:非空, tags:字符串数组}。tags 写成逗号分隔字符串会让 nebula search 抛 TypeError: (r.tags||[]).some is not a function，并让 nebula stats 把标签按字符拆散；id 不得用 f-p8-NaN 这类字面量或重复。写入纪律：先 nebula search/list 查重再 add，不直接 append 裸行绕过 add（绕过会漏 id 分配与 tags 归一）；写后跑 nebula consolidate 重生成包根 INDEX.md（权威）与 data/INDEX.md（副本）；批量修复既有坏数据用 scripts/repair-facts.mjs（写前备份 + 写后读回校验条数/重复 id/断号/坏 tags）。规则原文落 dsh-memory/README.md「台账数据规范」章节。（session-c727a684-1852-4531-9196-eb705d876c3e）
 - [940] 【坑·已修复】dsh-memory 事实库因历史直写产生 9 条非数字 id 与字符串 tags，导致 nebula search 在真实数据上整体不可用。修法（生产者侧）：lib/index.js 加 normalizeTags 归一 + loadFacts 归一化 + 抽出 buildIndexBody/regenerateIndex 双写索引；数据侧：scripts/repair-facts.mjs 归一 tags、去重复行、同源详略只留长版、非数值 id 重编为递增数字 id（保留既有合法数字 id 不变，避免外部引用失效）。教训：绕过 add 直写 JSONL 会静默破坏数据契约，事后只能靠 repair 脚本补。（session-c727a684-1852-4531-9196-eb705d876c3e）
+- [941] dsh-tool-toggle 的 PTC 说明：程序绑定核心工具(read/edit/pwsh等)不进 tools 服务，插件只管层注册工具(inherited)；tool_permission on/off 对 ptcBlocked 目标回显“toggle 管不到；命令行类操作用 cua_run_code，或把脚本文本发给有工具面的会话代跑”；prompt 工具图有“程序绑定平面（PTC）”静态段（每轮渲染），1206-18 加入 commit e5dd43b。_call.log 是调试插桩早被清理，release 版无该文件。（session-799e6ab0-7351-4038-a5a8-6571855b4d4f）
 
 ## 2026-12-20（2 条）
 - [937] P9 验证闭环完成：A 类 2/5 已验（工作流 demo.yaml 4 步全 ok 真机读出、版本回滚全链路真机点验），3 项环境受限冻结（依赖图边渲染截图 MODEL_DOES_NOT_SUPPORT_IMAGES、真实子 Agent PTC 顶层不可达、远程市场索引未拉取）。tag v0.8.1-p9-verify=db3cc96。README 加功能冻结声明+环境受限验证清单。功能冻结于 v0.8.0-p8。（session-af1dbf53）
