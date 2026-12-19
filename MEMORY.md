@@ -34,3 +34,10 @@
 ## 2026-12-10 已知坑（重启事故复盘）
 - `profiles/desktop/cordis.patch.yml` 曾被外部写入砸成 41 行残本（丢 provider=maas、llm-pi-ai providers、insert 块）→ 重启报 `no adapter registered for provider "maas"`；已按 `cordis.patch.yml.bak.yml` 重建为 392 行。**验收必须用严格 YAML（uniqueKeys:true，yaml 包）**，PyYAML 默认放过重复键（agnes 模型 maxTokens 写了两遍就是这样漏检的）。
 - dsh-memory 同时挂在注入器 registry 与 patch insert → 重启后双加载，第二次 apply 报 `tool "nebula" is already registered`，其 webServer effect 随 fiber 失败被 dispose（API 404）。已删 registry 条目，只留 patch insert 单一来源；改完必须再重启一次才生效。
+
+## 2026-12-17 已知坑（dsh-tool-toggle fiber failed 复盘）
+
+- 工具输出 schema 的 additionalProperties 必须是布尔值：写 { type: "number" } → 宿主 assertSupportedJsonSchema 抛 JsonSchemaError → ctx.tools.register 抛错 → cordis fiber failed → 插件静默死（dev_plugin_status [failed]、注入器报 OK 但 host ✗、宿主日志不落盘）。修复 = additionalProperties: false。
+- 插件 name 常量必须等于 package.json name（scoped 名不匹配 → loader entry 名错位 → hasActiveEntry 永远 false）；repo 裸导入 @deepseek-ai/schemastery 需在 repo node_modules 建 junction 指向 profile 包。
+- 注入器 loader.create 不抛异步 fiber 失败：排查 = apply 外包 try/catch + appendFileSync 落盘错误原文（唯一可见来源）。
+- git push Connection reset 但浏览器能开 GitHub = 系统代理（127.0.0.1:31181）没被 git/curl/node 继承：仓库 config 写 http/https.proxy 或 -c http.proxy=...；gh 必须设 $env:HTTPS_PROXY（不读注册表）；PowerShell 5.1 不支持 &&。
