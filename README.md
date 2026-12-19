@@ -42,6 +42,27 @@ WorkBuddy Harness (DSH) 的长期事实台账 + 3D 星图可视化面板。把�
 - C 档必须写明「接口就位但通道不可用」或「mock provider」，不得含糊表述为「基本可用」。
 - 关键状态（git、路由、装载、点验）一律附命令原文或截图，不只给结论。
 
+## 台账数据规范
+
+`data/facts.jsonl` 每行一条 JSON，必须满足：
+
+| 字段 | 要求 |
+| --- | --- |
+| `id` | 唯一递增的**数字**（不得写 `f-p8-NaN` 这类字面量，也不得重复） |
+| `ts` | ISO 8601 时间戳（`new Date().toISOString()`） |
+| `text` | 非空，事实正文，一句话讲清可复用的结论 |
+| `source` | 非空，写来源（会话标识 / 项目） |
+| `tags` | **字符串数组**（`["a","b"]`）；写成逗号分隔字符串会让 `nebula search` 抛 `TypeError: (r.tags || []).some is not a function` |
+
+写入纪律：
+
+- 先读后写：`nebula search` / `nebula list` 查过再 `add`，同一件事不重复记；
+- 不要直接 append 裸行绕过 `nebula add`（绕过就会漏掉 id 分配与 tags 归一）；
+- 写完重生成索引：`nebula consolidate`（等价于 `lib/index.js` 的 `regenerateIndex()`，包根 `INDEX.md` 为权威、`data/INDEX.md` 为副本，内容一致）；
+- 批量修复既有坏数据用 `scripts/repair-facts.mjs`（写前自动备份 `data/facts.jsonl.bak-repair`，写后读回校验条数 / 重复 id / 断号 / 坏 tags）。
+
+验收口径三档见上一节；「新纳入的事实是否符合规范」的自查顺序：id 数字且唯一 → ts/source 齐全 → tags 是数组 → 文本非流水账 → 与既有事实不重复。
+
 ## 设计取舍
 
 - 走 patch 通道装配，不注入 super-injector registry（避免双实例）

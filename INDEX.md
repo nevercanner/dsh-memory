@@ -1,6 +1,6 @@
 # 记忆索引（consolidate 自动生成，勿手改）
 
-> 共 929 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
+> 共 940 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
 
 ## 2026-11-23（4 条）
 - [1] ~/.dsh/AGENTS.md 会在文件加载后发生变化；出现更新提醒时，应以提（dsh-selfmem.log）
@@ -955,7 +955,7 @@
 - [910] 在《禹图·归墟》loop跑章管线中，机器 run_chapter_check exit0/FAIL0 只代表客观底座通过；门禁判词可因写前口径项（如期限来源实证）退回，写手须实读门禁 §四并只做最小必要修订，回执如实报 bytes/MD5/逐块状态，不宣称晋级。（本会话 ch130 第②棒及退回补证）
 - [911] loop跑章群协作只用 pipeline_say / pipeline_report；pipeline_report 必须挂在原写作 taskId 上，群消息 @管线维护 用 pipeline_say；写手不得 dsh_bus_send 私信、不得 promote/commit。（本会话 ch130 群协作规则）
 
-## 2026-12-19（18 条）
+## 2026-12-19（27 条）
 - [912] PTC 会话里非 run_code 工具顶层调用报 unknown tool，不是 toggle 失效：dsh-tools restrict() 只收窄 global 继承层（lib/index.js:453-467），own 层豁免；PTC 执行器把顶层调用折叠到 run_code，工具在程序绑定通道里存在但不可直接调用。（session-f59b0b96 PTC 根因核查（2026-12-19））
 - [913] tool-toggle 会话级 scope=session 的 extra 跨回合边界存活（实测：dsh_bus_reply/dsh_bus_send/skill 会话 on 后多轮仍在）；之前「skill 会话级没跨边界」的 FAIL 结论不成立，是当时测试条件问题。（session-f59b0b96 判别实验（2026-12-19））
 - [914] nebula 工具注册在 dsh-memory/lib/index.js:156（ctx.tools.register 全局层，无 when 条件）；但 PTC 会话的 inherited 视图不含它，on nebula 只记账不出现在 visible——该会话里 nebula 不在 restrictable 面。（session-f59b0b96 nebula 核查（2026-12-19））
@@ -974,3 +974,16 @@
 - [927] 【机制·host 单测 stub】hotReload/installLibrary 的 ctx.isolate 必须是函数返回 {dispose(){}}（isolate: {} 会让 activated=false 且热加载静默失败）；测试文件是 ESM 单顶层作用域，const/import 不可重复声明；crypto 用 import { createHash } from "node:crypto"（require 在 ESM 不可用）；node --test 断言失败输出在 stdout 不在 stderr。（session-af1dbf53）
 - [928] 【环境·子 Agent 通道】本会话 list_agents/send_message/agent_teams_status 顶层调用均 unknown tool（与 nebula 同理，PTC 可见性限制）——真实子 Agent 摘要 provider 无法接入，plugin-dev-workbench 保持 [mock-provider] 标注 + setSkillSummaryProvider(realFn) 接口就位；下次会话若子 Agent 工具可用，一行替换即可，不绕开隔离直调模型。（session-af1dbf53）
 - [929] 【实现·P3】plugin-dev-workbench v0.4.0-p3：市场 manifest market.json（name/version/deps/entry/checksum=sha256(package.json 规范化 JSON)），本地文件市场 D:/dsh-plugins/market/，installMarket 校验→拓扑→复制到 library→installLibrary 激活，远程 URL 接口 fetchMarketIndex 留（远程显式 502）；compose: [{after,action,args}] 加载期编排（composePlan deps+compose 边 Kahn）；finalizeSkillSession 显式落盘 + dedupeEvents + mergeSkillDoc 合并补 updated。16 项单测 npm test 全绿，git tag v0.4.0-p3。（session-af1dbf53）
+- [932] plugin-dev-workbench P0-P6 全部完成：P0 基础工作台、P1 本地库+工作流+依赖图、P2 技能库+建议、P3 市场+编排+经验落盘、P4 远程市场+组合编排+经验合并、P5 GUI 客户端、P6 SKILL.md 路由+CI/CD+自愈。21 tests pass，v0.1.0-p0 到 v0.6.0-p6 六个 tag。（session-plugin-dev-p6）
+- [933] CUA a11y 树对 SVG 内容不可见（依赖图边渲染仅单测证据）；Document 大文本含整页会话历史是噪声源，过滤用短值 Text（<40 字符）。（session-plugin-dev-p6）
+- [934] tests/host.test.mjs 是正式测试（npm test 入口），_diag/ 下的是遗留诊断（gitignore）。ESM 中 __dirname 不可用，需用 import.meta.url 替代。记忆台账唯一路径：D:\dsh-plugins\dsh-memory\data\facts.jsonl。（session-plugin-dev-p6）
+- [935] P8 完成：清欠账（依赖图边渲染仍仅单测、真实子 Agent 仍 mock、远程市场真实URL未验）+ 新功能（事件环检测detectEventCycle、市场安装前确认marketInstallPlan、经验合并V3冲突保留两者、CI/CD heal日志recordHealEvent/getHealLog）。单测 9/9 PASS，npm test 21/21 PASS。tag v0.8.0-p8=cfdf096。README A/B/C 三档表已更新：compose编排结果标B档、市场状态标B档。（session-af1dbf53）
+- [936] P8 踩坑：stripTypeScriptTypes 对复杂类型标注（Record<string, Set<string>>）会输出畸形代码（参数名后跟大量空格），需简化为无类型标注或基本类型。marketInstallPlan 用 composePlan 会误判 market 插件为 missing（composePlan 检查 workspace/library 不含 market），需单独处理。mergeSkillDocV3 用 generateSkillDoc（async）会返回 Promise 而非 string，需改用 sync renderSkillMd。fs.xxx 引用需用已导入的独立函数（mkdirSync/writeFileSync），不能直接用 fs 命名空间。（session-af1dbf53）
+- [930] dsh-tool-toggle v0.10.1 已发版：空 coreTools 时 pickCore 会在 restrictable 里发现 DEFAULT_CORE_CANDIDATES（read/edit/skill/todo_write）存在但插件注册表尚未登记 core/autopick 角色时，先 registry.ensure 并 markRoles(['core','autopick']) 自愈，再走原选择链；避免核心集塌缩成只剩 SELF_TOOLS、误报“没有可自动放行的基础工具”。另把 lib/src 的 tool-catalog 与 tool-registry 补进 package.json files（0.10.0 打包漏了这两个运行时依赖，发布包会加载失败）。新增 known-sync H8 回归。验证：tsc --noEmit ✓、doc-check ✓、26 个测试文件逐个 exit 0（gate 52/52、cleanup 52/52、known-sync 12/12、context-tools 23/23、tool-registry 13/13）。已推送 main + tag + Release（https://github.com/nevercanner/dsh-tool-toggle/releases/tag/v0.10.1）。（session-799e6ab0-7351-4038-a5a8-6571855b4d4f）
+- [931] dsh-tool-toggle 排查记录（session-799e6ab0）：dsh-super-injector 的 self-heal.log 只有 watch-dangling（selftest-runner），没有 tool-toggle 重载记录 → 改插件后长期没生效，不等价于改错了；重编译或触发 reload 后新版本才出现。profile node_modules/dsh-tool-toggle 是指向 D:/桌面/_audit/repos/dsh-tool-toggle 的符号链接，编译直接更新已安装 lib。调试期临时诊断（_trace.log/_call.log/_boot.log + createRequire 注入）必须删干净再编译；删后 lib 与 src 均不含 _trace。（session-799e6ab0-7351-4038-a5a8-6571855b4d4f）
+- [939] 【台账数据规范】dsh-memory data/facts.jsonl 每行必须是 {id:唯一递增数字, ts:ISO8601, text:非空, source:非空, tags:字符串数组}。tags 写成逗号分隔字符串会让 nebula search 抛 TypeError: (r.tags||[]).some is not a function，并让 nebula stats 把标签按字符拆散；id 不得用 f-p8-NaN 这类字面量或重复。写入纪律：先 nebula search/list 查重再 add，不直接 append 裸行绕过 add（绕过会漏 id 分配与 tags 归一）；写后跑 nebula consolidate 重生成包根 INDEX.md（权威）与 data/INDEX.md（副本）；批量修复既有坏数据用 scripts/repair-facts.mjs（写前备份 + 写后读回校验条数/重复 id/断号/坏 tags）。规则原文落 dsh-memory/README.md「台账数据规范」章节。（session-c727a684-1852-4531-9196-eb705d876c3e）
+- [940] 【坑·已修复】dsh-memory 事实库因历史直写产生 9 条非数字 id 与字符串 tags，导致 nebula search 在真实数据上整体不可用。修法（生产者侧）：lib/index.js 加 normalizeTags 归一 + loadFacts 归一化 + 抽出 buildIndexBody/regenerateIndex 双写索引；数据侧：scripts/repair-facts.mjs 归一 tags、去重复行、同源详略只留长版、非数值 id 重编为递增数字 id（保留既有合法数字 id 不变，避免外部引用失效）。教训：绕过 add 直写 JSONL 会静默破坏数据契约，事后只能靠 repair 脚本补。（session-c727a684-1852-4531-9196-eb705d876c3e）
+
+## 2026-12-20（2 条）
+- [937] P9 验证闭环完成：A 类 2/5 已验（工作流 demo.yaml 4 步全 ok 真机读出、版本回滚全链路真机点验），3 项环境受限冻结（依赖图边渲染截图 MODEL_DOES_NOT_SUPPORT_IMAGES、真实子 Agent PTC 顶层不可达、远程市场索引未拉取）。tag v0.8.1-p9-verify=db3cc96。README 加功能冻结声明+环境受限验证清单。功能冻结于 v0.8.0-p8。（session-af1dbf53）
+- [938] P9 踩坑：截图管线 MODEL_DOES_NOT_SUPPORT_IMAGES（模型 xing4.1-preview 不声明 image input）→ 依赖图边渲染无法截图取证。a11y 树对 CSS display:none 元素仍可见 → 日志过滤效果无法通过 a11y 验证。ComboBox setValue 对自定义下拉不生效，需 ExpandCollapse.Expand + ListItem invoke 或 typeText+Enter。ListItem invoke 返回 dispatched:false 但实际选中（ComboBox value 更新确认）。（session-af1dbf53）
