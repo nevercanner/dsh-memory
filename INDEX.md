@@ -1,6 +1,6 @@
 # 记忆索引（consolidate 自动生成，勿手改）
 
-> 共 1005 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
+> 共 1007 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
 
 ## 2026-11-23（4 条）
 - [1] ~/.dsh/AGENTS.md 会在文件加载后发生变化；出现更新提醒时，应以提（dsh-selfmem.log）
@@ -1037,7 +1037,7 @@
 - [986] on-load 插件持久化 patch asar 模块的可复用方案：dsh-ptc-nebula-bridge 作为 bundle 注入 desktop profile，在 apply(ctx) 里动态 import asar 内 PtcToolRegistry，patch 其 prototype 的 bindings/declaredBindings/binding 三处（缺一不可，缺 binding 会报 unknown tool），用 nebulaOf() 闭包在每次调用时动态取 ctx.tools.get('nebula') 规避装配时序；幂等标志 proto.__ptcNebulaBridgePatched。重启后自动生效靠装配链三要素：profile package.json dependencies 的 link: + dsh.profile.bundles 数组 + node_modules junction，三者缺一不可；patch 打在 prototype 上对所有实例共享，tool-registry-ptc entry disabled 不影响效果。不碰 asar 磁盘源码。（会话 plugindev-pdw 第31轮：做 on-load 注入插件打通 cua_run_code tools.nebula）
 - [987] 为让 cua_run_code 内 tools.nebula 在重启后稳定可用，用 on-load 插件 dsh-ptc-nebula-bridge（不碰 asar）patch PtcToolRegistry.prototype 的 bindings()/declaredBindings()/binding() 三处；关键根因是 PTC 作用域下 ctx.tools.get('nebula') 取不到，须用 ctx.tools.registered('nebula') 直接从 layers 解析注册，再按带 ?v= 的新 URL 重载插件以绕开 ESM 缓存；持久化靠 desktop profile 的 dependencies link + bundles 装配。（会话 session-77d630fb-14d7-4075-8ea3-3d20dbea2636 第31轮（m00900 任务收尾））
 
-## 2026-12-22（18 条）
+## 2026-12-22（20 条）
 - [988] 电视/LibreTV 卡顿诊断：链路判断顺序=电视WiFi(5GHz/RSSI/协商速率)→局域网ping→上游CDN单连接vs多连接吞吐。本例电视WiFi极好(-28dBm/1201Mbps)、LAN 3ms 0丢包，瓶颈在上游：单连接仅1.5~3.3Mbps、4~16连接可叠加到7~12Mbps，而视频码率约3Mbps → 单连接必卡。判据：单连接吞吐 < 码率需求即卡，与WiFi/局域网无关。（LibreTV电视端卡顿专项优化会话 2026-12-21~22）
 - [989] 单连接限速环境的有效加速=服务端多连接并发预取+磁盘缓存，让弱客户端(电视WebView)只走局域网从本机取流。落地:segment-cache.ts分片按URL哈希落盘(上限4GB/LRU)，m3u8清单解析后并发6路预取90s窗口，FORCE_PROXY=1经/api/status下发让player-shell把媒体URL改写为/api/proxy?url=。实测分片命中29ms/1453KB/X-Segment-Cache:HIT，缓存1765条/565MB。前端CacheStorage预取在TV WebView可能不可用，故服务端方案更可靠。（LibreTV电视端卡顿专项优化会话 2026-12-21~22）
 - [990] 常驻保活脚本(keepalive.ps1死循环/bat的:keepalive循环)在DSH会话环境刷新时会被一起回收，导致服务静默中断。可靠方案=单次探测脚本(watchdog-once.ps1:探活200即退出，否则kill残留server.js并用部署包node拉起)+Windows计划任务每分钟触发(schtasks /create /tn LibreTVWatchdog /tr 'powershell -File ...' /sc minute /mo 1 /f)。实测杀服务后5秒内自动拉起，独立于会话且重启电脑仍生效。（LibreTV电视端卡顿专项优化会话 2026-12-21~22）
@@ -1056,3 +1056,5 @@
 - [1003] 浏览器 execute gate（settings.json 的 actions.allowExecute）置 true 后，DOM 取证可取代模型 image 输入：React 受控输入必须用 native setter（Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set + input 事件，select 用 HTMLSelectElement.prototype + change），DSH 工作台面板二级 tab 是文本节点而非 button，只能靠 view 状态切换。（session-77d630fb v0.10.0-p25 取证回合）
 - [1004] cua_run_code 内 tools.nebula 可用：Object.keys(tools)=['cua','nebula']，await tools.nebula({action:'stats'}) 返回 {ok:true,total:1002}。宿主侧 PtcToolRegistry 决定下发给 PTC worker 的 bindings，patch 宿主即可让 worker 看到 tools.nebula——此前『主进程 patch 不跨进程所以 worker 不可用』的判断有误。（session-77d630fb v0.10.0-p25 实测（cua_run_code））
 - [1005] 插件开发工作台 plugindev-pdw 的剩余三项 C 档（依赖图边渲染像素级、日志过滤 computedStyle、真实子 Agent provider）在 v0.10.0-p25 全部升 A，README 已同步；未竟项 1/2/3/4/6 全部关闭，工作台当前无未关闭的验证卡点。远程市场真实公网 URL 与市场安装闭环已在 v0.10.0-p24 升 A。（session-77d630fb v0.10.0-p25 发布记录）
+- [1006] dsh-memory 仓库的 GitHub 默认分支是 main，但开发分支是 master；发布时必须 `git push origin master:main` 同步（2026-12-22 核对远端时发现 origin/main 停在 v0.4.3 的 15293ef，按默认分支克隆会装到旧版本，已在 v0.4.5 修复）。（会话：对 dsh-memory 远端 commit/tag/Release 的核对）
+- [1007] npm 包里既要 git 忽略运行时目录（data/ .local/ .archived-*/）又要把 data/ 台账打进 tarball 时，需要 gitignore 与 npmignore 分离：.gitignore 写 data/ .local/ .archived-*/，.npmignore 保留 data/ 不排除；用 npm pack --dry-run 验证 tarball 内容。（会话：dsh-memory v0.4.5 发布）

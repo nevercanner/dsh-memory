@@ -66,3 +66,9 @@
 - **`POST /plugin-dev/api/skills/provider` 只支持 POST**：GET 会被 `/skills/:name` 抢先命中，返回 404「技能不存在: provider」；真机探测 provider 状态必须用 POST。
 - **gh CLI 中文参数**：在 cmd.exe 下 `gh release create --title "v0.10.0-p25 — …"` 会被 em dash 截断成「no matches found for `—`」；用 `spawnSync('gh', [...])` 直传 argv 并把标题写成 ASCII 短横线可绕过。gh 未登录时用 `git credential fill` 取 token 注入 GH_TOKEN。
 - **README 表格列数自检**要按表头列数逐行比对（split('|').length），本次靠它抓到 p24 遗留的「市场安装闭环」行 4 格 vs 表头 3 格；改完再跑一次应归零。
+
+## 2026-12-23 已知坑（dsh-memory v0.4.5 · 主分支同步与打包口径）
+
+- **GitHub 默认分支与开发分支可能不同**：dsh-memory 的默认分支是 `main`，开发在 `master`。只推 `master` 会出现「Release 页有新 tag，按默认分支克隆却是旧版本」。发布时必须 `git push origin master:main` 同步，或把两条分支推成同一 commit。本仓库 2026-12-22 核对远端时发现 origin/main 停在 v0.4.3，已在 v0.4.5 修复。
+- **git 忽略与 npm 打包要分开**：运行时目录（`data/` 台账数据、`.local/`、`.archived-*/`）要 git 忽略避免误提交，但 `data/` 又必须进 npm tarball（插件运行时读它）。做法：`.gitignore` 排除 `data/` `.local/` `.archived-*/`，另建 `.npmignore` 只排除 `.local/` `.archived-*/` 而保留 `data/`；用 `npm pack --dry-run` 确认 tarball 内容。
+- **发布前必须回读远端而非只看本地**：本轮发现「本地 tag 与 Release 齐全但默认分支落后」这类问题，只有 `git ls-remote --heads/--tags origin` + `gh release view` + `gh api contents/package.json?ref=<默认分支>` 三件套能暴露。
