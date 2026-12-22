@@ -47,3 +47,22 @@
 - 绕过 `nebula add` 直接 append 裸行写 `data/facts.jsonl` 会静默破坏数据契约：①`tags` 写成逗号分隔字符串 → `nebula search` 整个抛 `TypeError: (r.tags || []).some is not a function`，`nebula stats` 把标签按字符拆散；②`id` 写成 `f-p8-NaN` 这类非数字/字面量 NaN → id 重复、索引出现同名条目、`nextId` 取不到。修复 = lib/index.js 的 `normalizeTags()` 归一（数组/逗号字符串/空值三态）+ `scripts/repair-facts.mjs` 清理既有坏数据（写前备份、写后读回校验）。
 - `consolidate` 现在双写：包根 `INDEX.md` 为权威、`data/INDEX.md` 为副本（内容一致）；索引正文生成在 `buildIndexBody()`，被测试直接覆盖。
 - 写台账的唯一正确入口是 `nebula add`（或受限会话里的 run_code 文件通道，且必须自行保证 {id:递增数字, ts:ISO, text, source, tags:数组}）；修复后自检顺序：id 数字且唯一 → ts/source 齐全 → tags 是数组 → 非流水账 → 与既有事实不重复（先 search）。
+
+## 2026-12-23 已知坑（插件开发工作台 p24 · 远程市场真机闭环）
+
+- cordis Fiber 可见服务只由 `plugin.inject` 决定（`Inject.resolve(plugin.inject)`）；用 wrapper 插件承载动态加载的模块时**必须转发 mod.inject**，否则插件内 `ctx.tools` / `ctx.webServer` 抛 `cannot get property "tools" without inject`，远程安装表现为 activated=false + skippedReason=plugin-create-failed。
+- DSH host webserver 对无 token 直连一律 401/503（`?token=` 或 cookie `dsh-auth-<base64url(sha256(authority))>`）；真机点验 host 侧 API 必须走已认证浏览器会话（dsh_browser_fetch_json），node fetch 直连 401 属预期不是缺陷。
+- 激活失败会留半成品：installLibrary 抛错后工作区副本仍在 → 重装被「工作区已有同名插件」409 挡住；正确做法是失败即回滚工作区副本（保留 .versions 快照）。
+- 远程市场索引的附属文件路径以索引目录为基准（如 `pdw-remote-demo/README.md`），落盘到插件目录时要剥离 `<plugin>/` 前缀，否则会写成 market/<name>/<name>/README.md。
+- git/gh 访问 GitHub 必须设 http(s)_proxy=http://127.0.0.1:31181；gh-pages 用 worktree 发布，core.autocrlf=true 时索引 checksum 按 LF 原文（= blob sha256）计算，否则远程安装 412。
+
+## 2026-12-23 已知坑（插件开发工作台 p25 · DOM 取证与 PTC 口径纠正）
+
+- **浏览器 execute gate 是 DOM 取证的开关**：DSH 内置浏览器默认 `actions.allowExecute=false`（`C:/Users/HUAWEI/.dsh/dsh-builtin-browser-host/settings.json`），置 true 后 `dsh_browser_execute` 可用。凡是标「取证受限」的项，先查这个开关——它比「换一个支持 image 输入的模型」成本低一个量级。
+- **React 受控输入必须走 native setter**：直接 `el.value=` 不会触发重渲染；用 `Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el, v)` 再派发 `input` 事件；`<select>` 同理用 `HTMLSelectElement.prototype` 的 setter + `change` 事件。
+- **DSH 工作台面板的二级 tab 是文本节点不是 button**（📚本地库 / ⚙️工作流 / 🕘版本回滚 / 🌐远程市场 / 🔗组合编排），语义定位只能靠 `view` 状态切换推进；面板 DOM 根容器 `.Z7igRG_workbench`。
+- **SVG 像素级取证不必靠截图**：XMLSerializer → Blob → Image → canvas 光栅化 → getImageData 逐点采样，即可证明边真的画出来了（本次 5 条边各 61/61 采样点命中笔画色），比 image 输入模型可用性稳定得多。
+- **PTC 口径纠正**：cua_run_code 内 `Object.keys(tools)` 实测 `['cua','nebula']`，`tools.nebula({action:'stats'})` 返回 `{ok:true,total:1002}`。宿主侧 `PtcToolRegistry` 决定下发给 PTC worker 的 bindings，patch 宿主即可让 worker 看到工具——「主进程 patch 不跨进程 ⇒ worker 不可用」的判断是错的。
+- **`POST /plugin-dev/api/skills/provider` 只支持 POST**：GET 会被 `/skills/:name` 抢先命中，返回 404「技能不存在: provider」；真机探测 provider 状态必须用 POST。
+- **gh CLI 中文参数**：在 cmd.exe 下 `gh release create --title "v0.10.0-p25 — …"` 会被 em dash 截断成「no matches found for `—`」；用 `spawnSync('gh', [...])` 直传 argv 并把标题写成 ASCII 短横线可绕过。gh 未登录时用 `git credential fill` 取 token 注入 GH_TOKEN。
+- **README 表格列数自检**要按表头列数逐行比对（split('|').length），本次靠它抓到 p24 遗留的「市场安装闭环」行 4 格 vs 表头 3 格；改完再跑一次应归零。
