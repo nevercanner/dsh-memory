@@ -3,3 +3,6 @@ node_modules/
 .bak-*
 *.bak-*
 .DS_Store
+data/
+.local/
+.archived-*/
