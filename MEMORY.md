@@ -72,3 +72,12 @@
 - **GitHub 默认分支与开发分支可能不同**：dsh-memory 的默认分支是 `main`，开发在 `master`。只推 `master` 会出现「Release 页有新 tag，按默认分支克隆却是旧版本」。发布时必须 `git push origin master:main` 同步，或把两条分支推成同一 commit。本仓库 2026-12-22 核对远端时发现 origin/main 停在 v0.4.3，已在 v0.4.5 修复。
 - **git 忽略与 npm 打包要分开**：运行时目录（`data/` 台账数据、`.local/`、`.archived-*/`）要 git 忽略避免误提交，但 `data/` 又必须进 npm tarball（插件运行时读它）。做法：`.gitignore` 排除 `data/` `.local/` `.archived-*/`，另建 `.npmignore` 只排除 `.local/` `.archived-*/` 而保留 `data/`；用 `npm pack --dry-run` 确认 tarball 内容。
 - **发布前必须回读远端而非只看本地**：本轮发现「本地 tag 与 Release 齐全但默认分支落后」这类问题，只有 `git ls-remote --heads/--tags origin` + `gh release view` + `gh api contents/package.json?ref=<默认分支>` 三件套能暴露。
+
+## 2026-12-23 已知坑（dsh-stream-index-guard v0.1.1 · bundle patch 声明与 asar 自检）
+
+- **市场启动校验要求 bundle patch 声明**：插件包必须在 package.json 写 `"dsh": {"bundle": {"patch": "./cordis.patch.yml"}}` 并提供该文件，且 `files` 数组要包含 cordis.patch.yml；否则以组合方式安装时整份组合被拒（dsh-stream-index-guard v0.1.1 修复点）。
+- **asar 里的包不能被普通 Node 当目录读**：node_modules/@deepseek-ai/* 常是指向 app.asar 内路径的 junction，Node 的 fs.existsSync 返回 false，自检脚本因此「假失败」。解法：用 Electron（ELECTRON_RUN_AS_NODE=1）读 asar，但不能写盘——Electron 脚本把文件 base64 JSON 打到 stdout，外部 Node 写盘。
+- **Electron 不认 --no-sandbox**：`electron.exe --no-sandbox` 报 `bad option`；正确用法是环境变量 ELECTRON_RUN_AS_NODE=1。
+- **删 junction 只能 unlink**：`fs.rmSync(junctionPath,{recursive:true})` 会连带清空 junction 指向的目标目录（曾清空 _asar/dsh-tools）；删链接用 `fs.unlinkSync`。
+- **git fetch 遇到 tag 冲突**：目标仓库已有同名但不同指向的 tag 时 `git fetch --tags` 会报 `would clobber existing tag`（非致命，fetch exit≠0）；需要时用 `git fetch --no-tags` 或单独拉分支。
+- **gh 调 GitHub API 用 gh 而不是 curl.exe**：curl 在本机对带 token 的 API 调用会因 token 含特殊字符而失败；`gh api` + GH_TOKEN（取自 `git credential fill` 的 password）+ HTTPS_PROXY=http://127.0.0.1:31181 稳定可用。
