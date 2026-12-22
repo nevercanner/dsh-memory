@@ -1,6 +1,6 @@
 # 记忆索引（consolidate 自动生成，勿手改）
 
-> 共 1011 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
+> 共 1013 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
 
 ## 2026-11-23（4 条）
 - [1] ~/.dsh/AGENTS.md 会在文件加载后发生变化；出现更新提醒时，应以提（dsh-selfmem.log）
@@ -1037,7 +1037,7 @@
 - [986] on-load 插件持久化 patch asar 模块的可复用方案：dsh-ptc-nebula-bridge 作为 bundle 注入 desktop profile，在 apply(ctx) 里动态 import asar 内 PtcToolRegistry，patch 其 prototype 的 bindings/declaredBindings/binding 三处（缺一不可，缺 binding 会报 unknown tool），用 nebulaOf() 闭包在每次调用时动态取 ctx.tools.get('nebula') 规避装配时序；幂等标志 proto.__ptcNebulaBridgePatched。重启后自动生效靠装配链三要素：profile package.json dependencies 的 link: + dsh.profile.bundles 数组 + node_modules junction，三者缺一不可；patch 打在 prototype 上对所有实例共享，tool-registry-ptc entry disabled 不影响效果。不碰 asar 磁盘源码。（会话 plugindev-pdw 第31轮：做 on-load 注入插件打通 cua_run_code tools.nebula）
 - [987] 为让 cua_run_code 内 tools.nebula 在重启后稳定可用，用 on-load 插件 dsh-ptc-nebula-bridge（不碰 asar）patch PtcToolRegistry.prototype 的 bindings()/declaredBindings()/binding() 三处；关键根因是 PTC 作用域下 ctx.tools.get('nebula') 取不到，须用 ctx.tools.registered('nebula') 直接从 layers 解析注册，再按带 ?v= 的新 URL 重载插件以绕开 ESM 缓存；持久化靠 desktop profile 的 dependencies link + bundles 装配。（会话 session-77d630fb-14d7-4075-8ea3-3d20dbea2636 第31轮（m00900 任务收尾））
 
-## 2026-12-22（24 条）
+## 2026-12-22（26 条）
 - [988] 电视/LibreTV 卡顿诊断：链路判断顺序=电视WiFi(5GHz/RSSI/协商速率)→局域网ping→上游CDN单连接vs多连接吞吐。本例电视WiFi极好(-28dBm/1201Mbps)、LAN 3ms 0丢包，瓶颈在上游：单连接仅1.5~3.3Mbps、4~16连接可叠加到7~12Mbps，而视频码率约3Mbps → 单连接必卡。判据：单连接吞吐 < 码率需求即卡，与WiFi/局域网无关。（LibreTV电视端卡顿专项优化会话 2026-12-21~22）
 - [989] 单连接限速环境的有效加速=服务端多连接并发预取+磁盘缓存，让弱客户端(电视WebView)只走局域网从本机取流。落地:segment-cache.ts分片按URL哈希落盘(上限4GB/LRU)，m3u8清单解析后并发6路预取90s窗口，FORCE_PROXY=1经/api/status下发让player-shell把媒体URL改写为/api/proxy?url=。实测分片命中29ms/1453KB/X-Segment-Cache:HIT，缓存1765条/565MB。前端CacheStorage预取在TV WebView可能不可用，故服务端方案更可靠。（LibreTV电视端卡顿专项优化会话 2026-12-21~22）
 - [990] 常驻保活脚本(keepalive.ps1死循环/bat的:keepalive循环)在DSH会话环境刷新时会被一起回收，导致服务静默中断。可靠方案=单次探测脚本(watchdog-once.ps1:探活200即退出，否则kill残留server.js并用部署包node拉起)+Windows计划任务每分钟触发(schtasks /create /tn LibreTVWatchdog /tr 'powershell -File ...' /sc minute /mo 1 /f)。实测杀服务后5秒内自动拉起，独立于会话且重启电脑仍生效。（LibreTV电视端卡顿专项优化会话 2026-12-21~22）
@@ -1062,3 +1062,5 @@
 - [1009] Electron（ELECTRON_RUN_AS_NODE=1）可读 asar 内文件但不能写盘：需用 Electron 脚本把包内文件以 base64 JSON 打到 stdout，再由外部 Node 写盘；--no-sandbox 不是 Electron 的合法参数，会报 bad option。用于把 asar 内 @deepseek-ai/* 包导出成真实目录给 node --test 自检。（会话 dsh-stream-index-guard verify 自检修复（2026-12-23））
 - [1010] 删除 Windows junction 不能用 fs.rmSync(path,{recursive:true})：会连带清空 junction 指向的目标目录内容（曾清空 D:/dsh-plugins/_asar/dsh-tools）。只用 fs.unlinkSync 删除链接本身。（会话 dsh-stream-index-guard verify 自检修复（2026-12-23））
 - [1011] DSH 市场启动校验要求插件包在 package.json 里声明 dsh.bundle.patch 并提供 cordis.patch.yml，否则整份组合被拒（组合市场启动时校验 bundle patch）。同时 package.json files 数组必须包含 cordis.patch.yml，否则打包后缺失。（会话 dsh-stream-index-guard v0.1.1 发布（2026-12-23））
+- [1012] 上游仓库无推送权限时的正确做法：gh repo fork <owner>/<repo> --clone=false 先在本人账号下建 fork，再 git remote add fork <fork-url> 推送；直接 push 原仓库会 403「Permission denied」。dsh-selfmem 原 origin 指向 wuying1630/dsh-selfmem（上游 tags=0、releases=0），已 fork 到 nevercanner/dsh-selfmem 并发 v0.2.0 Release。（会话 全仓库一致性核查与发布（2026-12-23））
+- [1013] GitHub 一致性核查的最短组合：gh api repos/<o>/<r>/tags?per_page=100 --jq length 与 /releases?per_page=100 --jq length 两者必须相等（每个 tag 都要有 Release，否则市场装到的还是旧版本）；再取 /contents/package.json?ref=<default_branch> 解 base64 读版本号与最新 tag 对齐。注意 gh --jq 不支持 `||` 兜底表达式（报 parse error）。（会话 全仓库一致性核查与发布（2026-12-23））

@@ -81,3 +81,5 @@
 - **删 junction 只能 unlink**：`fs.rmSync(junctionPath,{recursive:true})` 会连带清空 junction 指向的目标目录（曾清空 _asar/dsh-tools）；删链接用 `fs.unlinkSync`。
 - **git fetch 遇到 tag 冲突**：目标仓库已有同名但不同指向的 tag 时 `git fetch --tags` 会报 `would clobber existing tag`（非致命，fetch exit≠0）；需要时用 `git fetch --no-tags` 或单独拉分支。
 - **gh 调 GitHub API 用 gh 而不是 curl.exe**：curl 在本机对带 token 的 API 调用会因 token 含特殊字符而失败；`gh api` + GH_TOKEN（取自 `git credential fill` 的 password）+ HTTPS_PROXY=http://127.0.0.1:31181 稳定可用。
+- **上游仓库无推送权限时的正确做法**：`gh repo fork <owner>/<repo> --clone=false` 先在本人账号建 fork，再 `git remote add fork <fork-url>` 推送；直接 push 原仓库会 403「Permission denied」。
+- **GitHub 一致性核查最短组合**：`gh api repos/<o>/<r>/tags?per_page=100 --jq length` 与 `/releases?per_page=100 --jq length` 必须相等（每个 tag 都要有 Release）；再取 `/contents/package.json?ref=<default_branch>` 解 base64 读版本号与最新 tag 对齐。注意 gh --jq 不支持 `||` 兜底。
