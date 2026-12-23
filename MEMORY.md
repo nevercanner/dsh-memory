@@ -83,3 +83,11 @@
 - **gh 调 GitHub API 用 gh 而不是 curl.exe**：curl 在本机对带 token 的 API 调用会因 token 含特殊字符而失败；`gh api` + GH_TOKEN（取自 `git credential fill` 的 password）+ HTTPS_PROXY=http://127.0.0.1:31181 稳定可用。
 - **上游仓库无推送权限时的正确做法**：`gh repo fork <owner>/<repo> --clone=false` 先在本人账号建 fork，再 `git remote add fork <fork-url>` 推送；直接 push 原仓库会 403「Permission denied」。
 - **GitHub 一致性核查最短组合**：`gh api repos/<o>/<r>/tags?per_page=100 --jq length` 与 `/releases?per_page=100 --jq length` 必须相等（每个 tag 都要有 Release）；再取 `/contents/package.json?ref=<default_branch>` 解 base64 读版本号与最新 tag 对齐。注意 gh --jq 不支持 `||` 兜底。
+
+## 2026-12-23 已知坑（发布纪律审计 · 上游下线镜像 + Release 资产与 npm 测试坑）
+
+- **上游仓库下线时的镜像处置**：先确认上游 API 404（连 org 也 404），再用 `git merge-base --is-ancestor origin/main upstream/main` 判断能否纯 fast-forward；能快进就把 `upstream/main` 推到 `origin/main`（不改写上游任何提交内容），再在快进后的 tip 上补 tag + Release。实例：limitlessprojects/Go-Hybrid 已 404，nevercanner/Go-Hybrid 的 main 由 b1627e83 快进到 b7f8327f（35 个上游提交此前从未同步），并补发 v0.1.1；另有抢救副本 ssmurfgg04-gif/Go-Hybrid（公开导入，无 tag）。
+- **`gh release create` 会在远端自动建 tag**：本地 `git tag -a` 失败（identity unknown）不影响 Release 创建；之后本地要 `git fetch origin --tags` 才看得到 tag。tag 报错时用仓库级 `git config user.name/user.email` 修。
+- **gh release 资产上传被本机代理阻断**：`gh release upload` 走 uploads.github.com，HTTPS_PROXY=http://127.0.0.1:31181 下 TLS 不通。替代：把 `npm pack` 产出的 .tgz 提交进仓库（`git add -f` 绕过 `*.tgz` 的 .gitignore），Release notes 给 `raw.githubusercontent.com/<owner>/<repo>/<tag>/<path>` 链接。
+- **opencode2dsh 插件本地跑测三坑**：① `packages/plugin` 里 `npm install` 必失败 EBADPLATFORM（devDep `@rolldown/binding-wasm32-wasi` 要 cpu wasm32）→ 用 `npm install --omit=dev`；② 仍剩 4 条 ERR_MODULE_NOT_FOUND `@opencode2dsh/pi-ai-0.87`（devDep 别名 `npm:@earendil-works/pi-ai@0.87.1`）→ 在空目录装该别名后把 `node_modules/@opencode2dsh/pi-ai-0.87` 拷进 packages/plugin/node_modules；③ 测试要求 `lib/index.js` 存在，需先 build 或拷入已构建产物。全处理后 `npm test` = 434 pass / 0 fail。
+- **tag↔Release 审计口径**：逐仓比对 `git tag` 与 `gh release list --json tagName`，「tag 有但 Release 缺」才是真缺口；第三方仓（viewerPermission=READ）不动。

@@ -1,6 +1,6 @@
 # 记忆索引（consolidate 自动生成，勿手改）
 
-> 共 1013 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
+> 共 1017 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
 
 ## 2026-11-23（4 条）
 - [1] ~/.dsh/AGENTS.md 会在文件加载后发生变化；出现更新提醒时，应以提（dsh-selfmem.log）
@@ -1037,7 +1037,7 @@
 - [986] on-load 插件持久化 patch asar 模块的可复用方案：dsh-ptc-nebula-bridge 作为 bundle 注入 desktop profile，在 apply(ctx) 里动态 import asar 内 PtcToolRegistry，patch 其 prototype 的 bindings/declaredBindings/binding 三处（缺一不可，缺 binding 会报 unknown tool），用 nebulaOf() 闭包在每次调用时动态取 ctx.tools.get('nebula') 规避装配时序；幂等标志 proto.__ptcNebulaBridgePatched。重启后自动生效靠装配链三要素：profile package.json dependencies 的 link: + dsh.profile.bundles 数组 + node_modules junction，三者缺一不可；patch 打在 prototype 上对所有实例共享，tool-registry-ptc entry disabled 不影响效果。不碰 asar 磁盘源码。（会话 plugindev-pdw 第31轮：做 on-load 注入插件打通 cua_run_code tools.nebula）
 - [987] 为让 cua_run_code 内 tools.nebula 在重启后稳定可用，用 on-load 插件 dsh-ptc-nebula-bridge（不碰 asar）patch PtcToolRegistry.prototype 的 bindings()/declaredBindings()/binding() 三处；关键根因是 PTC 作用域下 ctx.tools.get('nebula') 取不到，须用 ctx.tools.registered('nebula') 直接从 layers 解析注册，再按带 ?v= 的新 URL 重载插件以绕开 ESM 缓存；持久化靠 desktop profile 的 dependencies link + bundles 装配。（会话 session-77d630fb-14d7-4075-8ea3-3d20dbea2636 第31轮（m00900 任务收尾））
 
-## 2026-12-22（26 条）
+## 2026-12-22（30 条）
 - [988] 电视/LibreTV 卡顿诊断：链路判断顺序=电视WiFi(5GHz/RSSI/协商速率)→局域网ping→上游CDN单连接vs多连接吞吐。本例电视WiFi极好(-28dBm/1201Mbps)、LAN 3ms 0丢包，瓶颈在上游：单连接仅1.5~3.3Mbps、4~16连接可叠加到7~12Mbps，而视频码率约3Mbps → 单连接必卡。判据：单连接吞吐 < 码率需求即卡，与WiFi/局域网无关。（LibreTV电视端卡顿专项优化会话 2026-12-21~22）
 - [989] 单连接限速环境的有效加速=服务端多连接并发预取+磁盘缓存，让弱客户端(电视WebView)只走局域网从本机取流。落地:segment-cache.ts分片按URL哈希落盘(上限4GB/LRU)，m3u8清单解析后并发6路预取90s窗口，FORCE_PROXY=1经/api/status下发让player-shell把媒体URL改写为/api/proxy?url=。实测分片命中29ms/1453KB/X-Segment-Cache:HIT，缓存1765条/565MB。前端CacheStorage预取在TV WebView可能不可用，故服务端方案更可靠。（LibreTV电视端卡顿专项优化会话 2026-12-21~22）
 - [990] 常驻保活脚本(keepalive.ps1死循环/bat的:keepalive循环)在DSH会话环境刷新时会被一起回收，导致服务静默中断。可靠方案=单次探测脚本(watchdog-once.ps1:探活200即退出，否则kill残留server.js并用部署包node拉起)+Windows计划任务每分钟触发(schtasks /create /tn LibreTVWatchdog /tr 'powershell -File ...' /sc minute /mo 1 /f)。实测杀服务后5秒内自动拉起，独立于会话且重启电脑仍生效。（LibreTV电视端卡顿专项优化会话 2026-12-21~22）
@@ -1064,3 +1064,7 @@
 - [1011] DSH 市场启动校验要求插件包在 package.json 里声明 dsh.bundle.patch 并提供 cordis.patch.yml，否则整份组合被拒（组合市场启动时校验 bundle patch）。同时 package.json files 数组必须包含 cordis.patch.yml，否则打包后缺失。（会话 dsh-stream-index-guard v0.1.1 发布（2026-12-23））
 - [1012] 上游仓库无推送权限时的正确做法：gh repo fork <owner>/<repo> --clone=false 先在本人账号下建 fork，再 git remote add fork <fork-url> 推送；直接 push 原仓库会 403「Permission denied」。dsh-selfmem 原 origin 指向 wuying1630/dsh-selfmem（上游 tags=0、releases=0），已 fork 到 nevercanner/dsh-selfmem 并发 v0.2.0 Release。（会话 全仓库一致性核查与发布（2026-12-23））
 - [1013] GitHub 一致性核查的最短组合：gh api repos/<o>/<r>/tags?per_page=100 --jq length 与 /releases?per_page=100 --jq length 两者必须相等（每个 tag 都要有 Release，否则市场装到的还是旧版本）；再取 /contents/package.json?ref=<default_branch> 解 base64 读版本号与最新 tag 对齐。注意 gh --jq 不支持 `||` 兜底表达式（报 parse error）。（会话 全仓库一致性核查与发布（2026-12-23））
+- [1014] GitHub Release 资产上传在本机被代理阻断：gh release upload 走 uploads.github.com，HTTPS_PROXY=http://127.0.0.1:31181 下 TLS 不通；替代做法是把 npm pack 产出的 .tgz 提交进仓库（如 dist/xxx.tgz，git add -f 绕过 *.tgz 的 .gitignore），Release notes 里给 raw.githubusercontent.com/<owner>/<repo>/<tag>/<path> 下载链接。已验证：nevercanner/opencode2dsh v0.3.15 的 dist/opencode2dsh-dsh-plugin-0.3.15.tgz raw 200 / 183965 bytes / sha256 e5ebd276d69a210b78a65c1bc771fb368b75a21c50ea3752b9bf1965e7b80b21。（会话 2026-12-23 opencode2dsh v0.3.15 发布）
+- [1015] opencode2dsh 插件本地跑测的三个坑：① packages/plugin 里 npm install 必失败 EBADPLATFORM（devDep @rolldown/binding-wasm32-wasi 要求 cpu wasm32），要用 npm install --omit=dev；② 4 条测试仍失败 ERR_MODULE_NOT_FOUND '@opencode2dsh/pi-ai-0.87'（这是 devDep 别名 npm:@earendil-works/pi-ai@0.87.1），在单独空目录 npm install 该别名后把 node_modules/@opencode2dsh/pi-ai-0.87 拷进 packages/plugin/node_modules 即可；③ 测试要求 lib/index.js 存在，需先 npm run build 或从已构建产物拷入 lib/。全部处理后 npm test = 434 pass / 0 fail。（会话 2026-12-23 opencode2dsh v0.3.15 验证）
+- [1016] GitHub 上游仓库下线时的镜像处置口径：先确认上游 API 404（org 也 404），再用 git merge-base --is-ancestor origin/main upstream/main 判断能否纯 fast-forward；能快进就把 upstream/main 推到 origin/main（不改写上游任何提交内容），再在快进后的 tip 上补 tag + Release（gh release create 会在远端自动建 tag，gh 本地 tag 需另行 git fetch origin --tags）。实例：limitlessprojects/Go-Hybrid 已 404，nevercanner/Go-Hybrid 的 main 用此法从 b1627e83 快进到 b7f8327f 并发 v0.1.1；另有抢救副本 ssmurfgg04-gif/Go-Hybrid（公开导入，无 tag）。git tag -a 报 identity unknown 时用仓库级 git config user.name/user.email 设置。（会话 2026-12-23 Go-Hybrid v0.1.1 发布）
+- [1017] 发布纪律审计口径：本次全量扫描 nevercanner 名下 11+9 个仓，逐仓比对 git tag 列表与 gh release list --json tagName，发现「tag 有但 Release 缺」才是真缺口（曾有 copyanything v0.1.0 只有 tag 没 Release）。本次结果：nevercanner 名下所有仓 tag↔Release 一一对应；唯一缺口在第三方仓 wuying1630/dsh-selfmem (v0.2.0) 与 leerogerstheman/dsh-writing-preset (v1.0.0)，但 viewerPermission=READ，不属我方维护、不可补建。（会话 2026-12-23 全仓 tag/Release 审计）
