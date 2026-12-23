@@ -3,7 +3,7 @@
 > L4 原则层（MOIR 五层记忆适配）：只记新根因，同类合并；单条 = 病灶 → 改法。
 > 本文件由 scripts/autotrim.mjs 从 data/pitfalls.jsonl 自动生成，**勿手改**；新增坑走 nebula action=pitfall。
 
-> 共 45 条坑，生成于 2026-12-23。
+> 共 48 条坑，生成于 2026-12-23。
 
 ## dsh 升级 / 安装器
 
@@ -97,3 +97,9 @@
 
 - **活链 7 文件去硬编码**：fetch_real_etf.py / run_paper_daily.py / paper_daily_wrapper.py（9 → POOL_N 就绪校验+LEVEL+信号翻转门槛）/ paper_daily_report.py（池数/数据就绪分母/MA代理/站上MA20只数全动态）/ deviation_report.py / live_risk_params.py / run_ffill_audit.py
 - **实测**：临时 yaml 加 510050 → 池 2 只纯配置生效；yaml 删除 → 兜底 9 只；全链路 paper_daily_auto.py 重跑通过 → 12-23 轮动应持 512690（白酒，唯一站上 MA20），MA择时代理 512100，两码事勿混
+
+## 2026-12-23 sidechat 打开链路
+
+- **宿主侧 fork 的子会话客户端不认识**：fork 放在宿主路由建出的子会话，客户端 session manager 不认，retain 抛 unknown session → 改用客户端 ctx.get('sessions').fork({sessionId, origin:'side', increaseTitle:true})
+- **openResourceIn 空会话 id 会静默失败**：openResourceIn('') 时 actionsFor('') 返回 undefined，控制器静默无动作也不报错 → 传真实会话 id；打开后用 sidebarRight.openTabs 快照校验 contentId 一致再报成功
+- **CUA 可访问性树可做桌面端真机点验**：本机模型不支持图像时 getScreenshot 不可用，无法靠截图验收 GUI 交互 → 用 getAccessibilityTree + invoke(elementId) 驱动 GUI，按树中文案计数与 TabItem selected 判定验收
