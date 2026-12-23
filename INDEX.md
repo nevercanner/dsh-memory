@@ -1,6 +1,6 @@
 # 记忆索引（consolidate 自动生成，勿手改）
 
-> 共 1017 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
+> 共 1018 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
 
 ## 2026-11-23（4 条）
 - [1] ~/.dsh/AGENTS.md 会在文件加载后发生变化；出现更新提醒时，应以提（dsh-selfmem.log）
@@ -1068,3 +1068,6 @@
 - [1015] opencode2dsh 插件本地跑测的三个坑：① packages/plugin 里 npm install 必失败 EBADPLATFORM（devDep @rolldown/binding-wasm32-wasi 要求 cpu wasm32），要用 npm install --omit=dev；② 4 条测试仍失败 ERR_MODULE_NOT_FOUND '@opencode2dsh/pi-ai-0.87'（这是 devDep 别名 npm:@earendil-works/pi-ai@0.87.1），在单独空目录 npm install 该别名后把 node_modules/@opencode2dsh/pi-ai-0.87 拷进 packages/plugin/node_modules 即可；③ 测试要求 lib/index.js 存在，需先 npm run build 或从已构建产物拷入 lib/。全部处理后 npm test = 434 pass / 0 fail。（会话 2026-12-23 opencode2dsh v0.3.15 验证）
 - [1016] GitHub 上游仓库下线时的镜像处置口径：先确认上游 API 404（org 也 404），再用 git merge-base --is-ancestor origin/main upstream/main 判断能否纯 fast-forward；能快进就把 upstream/main 推到 origin/main（不改写上游任何提交内容），再在快进后的 tip 上补 tag + Release（gh release create 会在远端自动建 tag，gh 本地 tag 需另行 git fetch origin --tags）。实例：limitlessprojects/Go-Hybrid 已 404，nevercanner/Go-Hybrid 的 main 用此法从 b1627e83 快进到 b7f8327f 并发 v0.1.1；另有抢救副本 ssmurfgg04-gif/Go-Hybrid（公开导入，无 tag）。git tag -a 报 identity unknown 时用仓库级 git config user.name/user.email 设置。（会话 2026-12-23 Go-Hybrid v0.1.1 发布）
 - [1017] 发布纪律审计口径：本次全量扫描 nevercanner 名下 11+9 个仓，逐仓比对 git tag 列表与 gh release list --json tagName，发现「tag 有但 Release 缺」才是真缺口（曾有 copyanything v0.1.0 只有 tag 没 Release）。本次结果：nevercanner 名下所有仓 tag↔Release 一一对应；唯一缺口在第三方仓 wuying1630/dsh-selfmem (v0.2.0) 与 leerogerstheman/dsh-writing-preset (v1.0.0)，但 viewerPermission=READ，不属我方维护、不可补建。（会话 2026-12-23 全仓 tag/Release 审计）
+
+## 2026-12-23（1 条）
+- [1018] opencode2dsh v0.3.15 已发布（GitHub Release + 仓内 dist tgz raw 链接），未上 npm 公共 registry（npm token 401 + scope 属上游）；dsh-memory v0.4.9 已发布并 consolidate 到 1017 条事实。（会话 2026-12-23 发布纪律全量审计收尾）
