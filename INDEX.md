@@ -1,6 +1,6 @@
 # 记忆索引（consolidate 自动生成，勿手改）
 
-> 共 1043 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
+> 共 1045 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
 
 ## 2026-11-23（4 条）
 - [1] ~/.dsh/AGENTS.md 会在文件加载后发生变化；出现更新提醒时，应以提（dsh-selfmem.log）
@@ -1096,3 +1096,7 @@
 - [1041] 纸面日报自动汇报任务已建并绑定本会话：schedule id schedule-b56b68fa-af91-440b-831d-6b00f3602f92，每天 15:30 Asia/Shanghai（rrule DTSTART 20261223T153000 FREQ=DAILY），prompt=运行 D:\dsh-plugins\quant-framework\paper_daily_wrapper.py 后读回 reports/paper_daily_report_<今日>.md、paper_metrics.json、paper_log.md 末日行并在会话汇报。wrapper 脚本存在（13481 bytes），metrics 文件含 orders/totals 键。（session-70d84670 (纸面日报自动化)）
 - [1042] DSH 侧边对话（sidechat）的官方链路：客户端 ctx.get('sessions').fork({sessionId, origin:'side', increaseTitle:true}) 建子会话 → ctx.get('sidebarRight').openResourceIn(host, 'dsh-resource://sidechat/session/'+childId) 打开，host 取 sidebarRight.mounted 快照；官方包 @deepseek-ai/dsh-client-ui-sidechat 的 host 半是空实现（apply(): void {}），不存在宿主侧 sidechat 服务，宿主自建子会话客户端不认识（retain 抛 unknown session）。（plugin-dev-workbench v0.10.0-p26 修复 + 官方包源码核对（2026-12-23））
 - [1043] 验收 GUI 交互可用 CUA 可访问性树驱动（Invoke 元素 id + 读树文本），本机模型不支持图像时 getScreenshot 不可用但 getAccessibilityTree 可用；桌面端 DSH 窗口可 Invoke「打开右侧边栏」按钮展开右侧栏，再 Invoke 工作台面板内「侧边对话」「打开」按钮，可用树中「正在打开对话…/无法打开对话/打开失败」计数与 TabItem selected 状态判定成功，无需截图。（plugin-dev-workbench v0.10.0-p26 桌面端真机点验（2026-12-23））
+
+## 2026-12-24（2 条）
+- [1044] dsh-vendor-bypass v0.1.6：宿主模块真实位置是 D:/deepseek/resources/app.asar/dsh/node_modules，v0.1.5 用的 D:/deepseek/resources/app/dsh/node_modules 从不存在，导致 loadHostHttpProxy 恒失败、插件退化。修复：hostPathExists 对 .asar 内部路径按「归档文件存在即视为可见」判定，import 用 pathToFileURL(resolved).href（file:// 双斜杠在 Electron 下主机名为空），去掉 @deepseek-ai/cordis 类型依赖（宿主 cordis 无 types 入口）改用本包 src/ctx-types.ts。验证用 ELECTRON_RUN_AS_NODE=1 重跑宿主 Electron。修复后厂商 0/7 被代理、GitHub/npm 仍 4/4 走代理。（2026-12-24 dsh-vendor-bypass v0.1.6 修复与发布实测）
+- [1045] 发布纪律审计终态（2026-12-25）：nevercanner 名下 20 个有 tag 的仓库全部 tag 数 = Release 数（plugin-dev-workbench 31/31、dsh-tool-toggle 43/43、dsh-context-bridge 30/30、dsh-memory 15/15、dsh-pipeline-bot 21/21、dsh-vendor-bypass 7/7、dsh-selfmem 4/4、opencode2dsh 15/15 等），无 tag 缺 Release。dsh-selfmem v0.2.3 与 dsh-memory v0.5.2 本轮发布完成。（2026-12-25 全账号 tag/Release 终审）
