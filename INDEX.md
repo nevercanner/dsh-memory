@@ -1,6 +1,6 @@
 # 记忆索引（consolidate 自动生成，勿手改）
 
-> 共 1045 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
+> 共 1049 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
 
 ## 2026-11-23（4 条）
 - [1] ~/.dsh/AGENTS.md 会在文件加载后发生变化；出现更新提醒时，应以提（dsh-selfmem.log）
@@ -1097,6 +1097,10 @@
 - [1042] DSH 侧边对话（sidechat）的官方链路：客户端 ctx.get('sessions').fork({sessionId, origin:'side', increaseTitle:true}) 建子会话 → ctx.get('sidebarRight').openResourceIn(host, 'dsh-resource://sidechat/session/'+childId) 打开，host 取 sidebarRight.mounted 快照；官方包 @deepseek-ai/dsh-client-ui-sidechat 的 host 半是空实现（apply(): void {}），不存在宿主侧 sidechat 服务，宿主自建子会话客户端不认识（retain 抛 unknown session）。（plugin-dev-workbench v0.10.0-p26 修复 + 官方包源码核对（2026-12-23））
 - [1043] 验收 GUI 交互可用 CUA 可访问性树驱动（Invoke 元素 id + 读树文本），本机模型不支持图像时 getScreenshot 不可用但 getAccessibilityTree 可用；桌面端 DSH 窗口可 Invoke「打开右侧边栏」按钮展开右侧栏，再 Invoke 工作台面板内「侧边对话」「打开」按钮，可用树中「正在打开对话…/无法打开对话/打开失败」计数与 TabItem selected 状态判定成功，无需截图。（plugin-dev-workbench v0.10.0-p26 桌面端真机点验（2026-12-23））
 
-## 2026-12-24（2 条）
+## 2026-12-24（6 条）
 - [1044] dsh-vendor-bypass v0.1.6：宿主模块真实位置是 D:/deepseek/resources/app.asar/dsh/node_modules，v0.1.5 用的 D:/deepseek/resources/app/dsh/node_modules 从不存在，导致 loadHostHttpProxy 恒失败、插件退化。修复：hostPathExists 对 .asar 内部路径按「归档文件存在即视为可见」判定，import 用 pathToFileURL(resolved).href（file:// 双斜杠在 Electron 下主机名为空），去掉 @deepseek-ai/cordis 类型依赖（宿主 cordis 无 types 入口）改用本包 src/ctx-types.ts。验证用 ELECTRON_RUN_AS_NODE=1 重跑宿主 Electron。修复后厂商 0/7 被代理、GitHub/npm 仍 4/4 走代理。（2026-12-24 dsh-vendor-bypass v0.1.6 修复与发布实测）
 - [1045] 发布纪律审计终态（2026-12-25）：nevercanner 名下 20 个有 tag 的仓库全部 tag 数 = Release 数（plugin-dev-workbench 31/31、dsh-tool-toggle 43/43、dsh-context-bridge 30/30、dsh-memory 15/15、dsh-pipeline-bot 21/21、dsh-vendor-bypass 7/7、dsh-selfmem 4/4、opencode2dsh 15/15 等），无 tag 缺 Release。dsh-selfmem v0.2.3 与 dsh-memory v0.5.2 本轮发布完成。（2026-12-25 全账号 tag/Release 终审）
+- [1046] run_code(DSH PTC) 两个必踩坑：① 顶层静态 `import { x } from 'fs'` 抛 "'import' and 'export' may appear only with 'sourceType: module'"，必须写成 `const fs = await import('fs')`；② 经 cmd.exe 传带空格的 python 路径会报「不是内部或外部命令」，要用 child_process.spawnSync(PY, [...args]) 直传可执行文件+参数数组，不要套 cmd /c。（session ch131 门禁复验 (loop 管线)）
+- [1047] 禹图《归墟》门禁判词的机械脚本与语义判的分工：run_chapter_check.py --chapter N 只覆盖形式与字面口径（字数区间/引号配平/禁用词表/日历字面/FORS-015 命中/duplicates/fact_drift/relationship_check），退出码 0 与「12 块全 PASS」不覆盖跨章实体的语义同一性（同一地点的空间尺寸/温度/陈设、道具归属、人物亲属关系是否凭空出现）。这些必须实读前章原文核对角色卡与卷幕 canon，属人工判词范畴。（session ch131 门禁复验 (loop 管线)）
+- [1048] DSH pipeline 群回执的 taskId 必须用「系统告知的目标成员任务号」，不能直接抄派活消息正文里的号：群消息正文常写 task-my1qfypr-imcgg，而工具权限里给的才是本成员可交的任务号（如 task-my1qu6u4-vxezm）；用错会报「无权替该任务交回执：<你> 不是 <taskId> 的目标成员」。先看工具说明里的 taskId，再用 pipeline_report 交。（session ch131 门禁复验 (loop 管线)）
+- [1049] 宿主模块定位不能用「dirname 往上固定三层再拼 node_modules」：该规则只对 installAnchor（<runtimeDir>/node_modules/@deepseek-ai/dsh/package.json）成立。argv[1]=.../app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/index.js 会拼出 node_modules/node_modules（不存在），profile 目录 C:/Users/<user>/.dsh/profiles/desktop 会拼出 C:/Users/<user>/node_modules（真实存在但无关的假命中）。正确做法：按路径里最后一个 node_modules 段认模块根，无该段返回 undefined（dsh-vendor-bypass v0.1.7 的 modulesRootFromPath）。（dsh-vendor-bypass v0.1.7 修复（会话 2026-12-25））

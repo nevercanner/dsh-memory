@@ -107,3 +107,5 @@
 ## 宿主 / 插件运行时
 
 - **Electron 宿主模块在 app.asar 内**：Electron 打包宿主（DeepSeek Harness.exe）的 node_modules 在 resources/app.asar/dsh/node_modules，普通 node 看不到归档内部，定位路径永远失败 → 判定宿主模块存在性用「路径含 .asar 且归档文件存在」，import 用 pathToFileURL(resolved).href；验证时用 ELECTRON_RUN_AS_NODE=1 重跑宿主 Electron
+
+- **定位宿主模块别用「固定往上三层」**：`dirname(anchor)` 往上三层再拼 `node_modules` 只对 installAnchor（`<runtimeDir>/node_modules/@deepseek-ai/dsh/package.json`）成立。argv[1]（`.../app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/index.js`）会拼出 `node_modules/node_modules`（不存在）；profile 目录 `C:/Users/<user>/.dsh/profiles/desktop` 会拼出 `C:/Users/<user>/node_modules` —— **真实存在但完全无关的假命中**。正确口径：按路径里**最后一个** `node_modules` 段认模块根，没有该段就返回 undefined（dsh-vendor-bypass v0.1.7 的 `modulesRootFromPath`）。
