@@ -3,7 +3,7 @@
 > L4 原则层（MOIR 五层记忆适配）：只记新根因，同类合并；单条 = 病灶 → 改法。
 > 本文件由 scripts/autotrim.mjs 从 data/pitfalls.jsonl 自动生成，**勿手改**；新增坑走 nebula action=pitfall。
 
-> 共 48 条坑，生成于 2026-12-23。
+> 共 49 条坑，生成于 2026-12-24。
 
 ## dsh 升级 / 安装器
 
@@ -103,3 +103,7 @@
 - **宿主侧 fork 的子会话客户端不认识**：fork 放在宿主路由建出的子会话，客户端 session manager 不认，retain 抛 unknown session → 改用客户端 ctx.get('sessions').fork({sessionId, origin:'side', increaseTitle:true})
 - **openResourceIn 空会话 id 会静默失败**：openResourceIn('') 时 actionsFor('') 返回 undefined，控制器静默无动作也不报错 → 传真实会话 id；打开后用 sidebarRight.openTabs 快照校验 contentId 一致再报成功
 - **CUA 可访问性树可做桌面端真机点验**：本机模型不支持图像时 getScreenshot 不可用，无法靠截图验收 GUI 交互 → 用 getAccessibilityTree + invoke(elementId) 驱动 GUI，按树中文案计数与 TabItem selected 判定验收
+
+## 宿主 / 插件运行时
+
+- **Electron 宿主模块在 app.asar 内**：Electron 打包宿主（DeepSeek Harness.exe）的 node_modules 在 resources/app.asar/dsh/node_modules，普通 node 看不到归档内部，定位路径永远失败 → 判定宿主模块存在性用「路径含 .asar 且归档文件存在」，import 用 pathToFileURL(resolved).href；验证时用 ELECTRON_RUN_AS_NODE=1 重跑宿主 Electron
