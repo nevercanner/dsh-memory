@@ -109,3 +109,9 @@
 - **Electron 宿主模块在 app.asar 内**：Electron 打包宿主（DeepSeek Harness.exe）的 node_modules 在 resources/app.asar/dsh/node_modules，普通 node 看不到归档内部，定位路径永远失败 → 判定宿主模块存在性用「路径含 .asar 且归档文件存在」，import 用 pathToFileURL(resolved).href；验证时用 ELECTRON_RUN_AS_NODE=1 重跑宿主 Electron
 
 - **定位宿主模块别用「固定往上三层」**：`dirname(anchor)` 往上三层再拼 `node_modules` 只对 installAnchor（`<runtimeDir>/node_modules/@deepseek-ai/dsh/package.json`）成立。argv[1]（`.../app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/index.js`）会拼出 `node_modules/node_modules`（不存在）；profile 目录 `C:/Users/<user>/.dsh/profiles/desktop` 会拼出 `C:/Users/<user>/node_modules` —— **真实存在但完全无关的假命中**。正确口径：按路径里**最后一个** `node_modules` 段认模块根，没有该段就返回 undefined（dsh-vendor-bypass v0.1.7 的 `modulesRootFromPath`）。
+
+- **注册表 `NO_PROXY` 不会热更新到已运行的宿主**：`HKCU\Environment\NO_PROXY` 只在 explorer.exe 启动时被新进程继承，已运行的宿主进程不重读注册表 → 改注册表对现役宿主无效。可安全删除该值：dsh-vendor-bypass 在**每个宿主进程启动时**自行把 21 个厂商域写进 `process.env.NO_PROXY` 并重装 undici dispatcher，注册表值只是冗余保险（备份见 `D:/桌面/_audit/repos/dsh-vendor-bypass/.local/registry-NO_PROXY.backup.txt`）。
+
+- **判断「厂商 API 是否真直连」要看连接对端，不能只看请求成功**：经代理与直连都返回 401/404，状态码一模一样。判定口径二选一：宿主内用 `@deepseek-ai/dsh-http-proxy` 的 `proxyRouteFor(new URL(u))` 看 `proxied` 布尔（厂商域 false、GitHub/npm 等对照域 true）；或抓 socket `remoteAddress`（直连 api.deepseek.com = 公网 IPv6 `240e:90:2011:0:44::18`，走代理 = `127.0.0.1:31181`）。最强证据是**黑洞代理实验**：把 `HTTP_PROXY/HTTPS_PROXY` 指到 `127.0.0.1:9`（必然失败），全新宿主仍能 `loaded 2 model(s)` 且 netstat 无一条连向 `:9`。
+
+- **插件 apply 的 info 日志不落 stdout/stderr**：宿主插件 logger 另有落点，`C:/Users/HUAWEI/.dsh/logs` 里也搜不到 vendor-bypass/直连 字样 → 「日志里没看到直连提示」**不能**当插件未生效的证据，判定改用 `dev_plugin_status`（entry 是否 active）+ 宿主内路由/fetch 取证。

@@ -1,6 +1,6 @@
 {
   "name": "dsh-memory",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "description": "星云记忆：facts JSONL 台账（mem 工具 + HTTP API）+ DSH GUI 设置面板（星云记忆），镜像到 Obsidian 库。",
   "type": "module",
   "main": "lib/index.js",
