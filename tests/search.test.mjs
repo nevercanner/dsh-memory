@@ -40,3 +40,14 @@ test('doSearch 大小写不敏感', async () => {
   const { hits } = doSearch('host', 20);
   assert.ok(hits.length >= 1);
 });
+
+test('doSearch 返回可无损 JSON 序列化的命中（pitfall 无 id 字段）', async () => {
+  const { doSearch } = await import('../lib/index.js');
+  const res = doSearch('注入', 20);
+  assert.ok(res.hits.some(h => h.kind === 'pitfall'));
+  for (const h of res.hits) {
+    for (const [k, v] of Object.entries(h)) assert.ok(v !== undefined, h.kind + ' 的 ' + k + ' 不能是 undefined');
+    assert.equal(JSON.parse(JSON.stringify(h)).id, h.id);
+  }
+  assert.equal(JSON.stringify(JSON.parse(JSON.stringify(res))), JSON.stringify(res));
+});
