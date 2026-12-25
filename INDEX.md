@@ -1,6 +1,6 @@
 # 记忆索引（consolidate 自动生成，勿手改）
 
-> 共 1062 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
+> 共 1069 条事实，数据文件：D:\dsh-plugins\dsh-memory\data\facts.jsonl
 
 ## 2026-11-23（4 条）
 - [1] ~/.dsh/AGENTS.md 会在文件加载后发生变化；出现更新提醒时，应以提（dsh-selfmem.log）
@@ -1097,7 +1097,7 @@
 - [1042] DSH 侧边对话（sidechat）的官方链路：客户端 ctx.get('sessions').fork({sessionId, origin:'side', increaseTitle:true}) 建子会话 → ctx.get('sidebarRight').openResourceIn(host, 'dsh-resource://sidechat/session/'+childId) 打开，host 取 sidebarRight.mounted 快照；官方包 @deepseek-ai/dsh-client-ui-sidechat 的 host 半是空实现（apply(): void {}），不存在宿主侧 sidechat 服务，宿主自建子会话客户端不认识（retain 抛 unknown session）。（plugin-dev-workbench v0.10.0-p26 修复 + 官方包源码核对（2026-12-23））
 - [1043] 验收 GUI 交互可用 CUA 可访问性树驱动（Invoke 元素 id + 读树文本），本机模型不支持图像时 getScreenshot 不可用但 getAccessibilityTree 可用；桌面端 DSH 窗口可 Invoke「打开右侧边栏」按钮展开右侧栏，再 Invoke 工作台面板内「侧边对话」「打开」按钮，可用树中「正在打开对话…/无法打开对话/打开失败」计数与 TabItem selected 状态判定成功，无需截图。（plugin-dev-workbench v0.10.0-p26 桌面端真机点验（2026-12-23））
 
-## 2026-12-24（19 条）
+## 2026-12-24（20 条）
 - [1044] dsh-vendor-bypass v0.1.6：宿主模块真实位置是 D:/deepseek/resources/app.asar/dsh/node_modules，v0.1.5 用的 D:/deepseek/resources/app/dsh/node_modules 从不存在，导致 loadHostHttpProxy 恒失败、插件退化。修复：hostPathExists 对 .asar 内部路径按「归档文件存在即视为可见」判定，import 用 pathToFileURL(resolved).href（file:// 双斜杠在 Electron 下主机名为空），去掉 @deepseek-ai/cordis 类型依赖（宿主 cordis 无 types 入口）改用本包 src/ctx-types.ts。验证用 ELECTRON_RUN_AS_NODE=1 重跑宿主 Electron。修复后厂商 0/7 被代理、GitHub/npm 仍 4/4 走代理。（2026-12-24 dsh-vendor-bypass v0.1.6 修复与发布实测）
 - [1045] 发布纪律审计终态（2026-12-25）：nevercanner 名下 20 个有 tag 的仓库全部 tag 数 = Release 数（plugin-dev-workbench 31/31、dsh-tool-toggle 43/43、dsh-context-bridge 30/30、dsh-memory 15/15、dsh-pipeline-bot 21/21、dsh-vendor-bypass 7/7、dsh-selfmem 4/4、opencode2dsh 15/15 等），无 tag 缺 Release。dsh-selfmem v0.2.3 与 dsh-memory v0.5.2 本轮发布完成。（2026-12-25 全账号 tag/Release 终审）
 - [1046] run_code(DSH PTC) 两个必踩坑：① 顶层静态 `import { x } from 'fs'` 抛 "'import' and 'export' may appear only with 'sourceType: module'"，必须写成 `const fs = await import('fs')`；② 经 cmd.exe 传带空格的 python 路径会报「不是内部或外部命令」，要用 child_process.spawnSync(PY, [...args]) 直传可执行文件+参数数组，不要套 cmd /c。（session ch131 门禁复验 (loop 管线)）
@@ -1117,3 +1117,12 @@
 - [1060] 注册表 HKCU\Environment\NO_PROXY 只能在 explorer.exe 启动时被新进程继承；已在运行的宿主进程不会重读它。删掉注册表 NO_PROXY 后，dsh-vendor-bypass v0.1.7 仍在每个宿主进程启动时把 21 个厂商域写进自己的 process.env.NO_PROXY 并重装 undici dispatcher，因此厂商 API 保持直连；注册表值只是冗余保险，可安全删除。（2026-12-25 会话：dsh-vendor-bypass 宿主直连验收（reg delete HKCU\Environment\NO_PROXY + 黑洞代理实验））
 - [1061] 验证「厂商 API 是否真直连」不能只看请求成功：经代理 401 与直连 401 状态码一样。必须看连接对端 —— 宿主内用 undici proxyRouteFor(URL) 判定 proxied 布尔，或抓 socket remoteAddress（直连 api.deepseek.com 的公网 IPv6 240e:90:2011:0:44::18 vs 代理 127.0.0.1:31181）。最强证据是「黑洞代理实验」：把 HTTP_PROXY/HTTPS_PROXY 指向 127.0.0.1:9（必然失败），全新宿主仍能 loaded 2 model(s) 且 netstat 无一条连向 :9。（2026-12-25 会话：dsh-vendor-bypass 宿主直连验收取证方法）
 - [1062] 在宿主进程内做取证要用 dev_stage_add 后侧工具（execute 在宿主 PID 内执行），require 不可用，改用 await import('node:module') 的 createRequire(宿主 @deepseek-ai/dsh/package.json 路径) 加载宿主模块；宿主 @deepseek-ai/dsh-http-proxy 的 proxyRouteFor(new URL(u)) 返回 {proxied, proxy}，可直接断言厂商域直连、对照域走代理。注意插件 apply 的 info 日志不落 stdout/stderr，宿主日志目录也没有，故「日志里没看到直连提示」不能当插件未生效的证据。（2026-12-25 会话：dsh-vendor-bypass 宿主内取证手法）
+- [1063] 门禁判词（ch132/ch133 体例）：判词文件写在 _timeprobe/GATE_CHNNN_YYYY-MM-DD.md，头 6 行元信息（角色/日期/待判正文/实测 bytes+MD5+行数+去空白字数/参照/规划层口径/结论）+ 首判机器行留痕 + 一 结论摘要与病灶表 + 二 逐项判定表 + 三 硬病灶详述（每条给正文行号 + canon 行号 + 裁决 + 返修方向）+ 四 WARN 明细（标注是否阻断）+ 五 机械自检复跑表 + 六 已核对通过项 + 七 返修清单（正文侧/规划侧分开，门禁不代改规划层）+ 八 边界 + 九 总结。结论行必须独占一行且放文件末尾：GATE_CHNNN = 【通过】/【不通过】；tests/test_promote_gate.py:15 的正则只认独占一行的【通过】，所以首判【不通过】要降为留痕后追加复判节，不能直接改判词首行。_timeprobe/ 被 .gitignore 命中，判词入库须 git add -f。（session lead（门禁角色）ch132/ch133 判词实做）
+
+## 2026-12-25（6 条）
+- [1064] 给「不写注册表」这类系统级副作用加回归测试的写法：三层断言——(1) 静态层用词法状态机剥离注释但保留字符串字面量，再扫 reg.exe/setx/HKCU/child_process 等禁止形态；(2) 行为层跑真实 apply，前后快照注册表要求逐字一致；(3) 端到端层在注册表为空时冷启动验证仍拿到正确清单且注册表零变化。同时在 package.json 把该脚本接入 npm test 链，防回归。（为 dsh-vendor-bypass v0.1.8 新增 verify-no-registry.mjs 的实现与验证过程）
+- [1065] 本会话 pipeline_* 工具不在 schema 时，群回执/发言走 cua_run_code 加载 C:/Users/HUAWEI/.dsh/profiles/desktop/node_modules/@dsh-external/dsh-pipeline-bot/lib/bus.js 的 GroupBus：bus.report(正文,{from,taskId}) 交回执，bus.speak({from,role:'member',kind:'say',text,targets,silent:false}) 发言（kind 必须 say）；群 g-mwm1v81w-uxmn8；cua worker 无 agentLoop.resume 只入账不唤醒（loop跑章群 m00761 研究会话 + 本机实测）
+- [1066] DSH 群聊里某个成员「没收到」或只入箱不跑，不一定是门禁丢件：查该会话是否在 workspaceRegistry.archivedSessionIds；归档会话由 archived-session-gate 在 agent/pre-step 返回 reject，agent-loop 立即以 {kind:'blocked'} 结束 turn 且不发模型请求，groupGate 仍可能报「已入队并立即处理」。用 workspaceRegistry.unarchiveSession(sessionId) 持久解除，确认 agent.phase 为 idle 后重新发一条群消息即可启动新 turn；验收看 session.log 新 turn/start、assistant/message 与 turn/end reason=completed。（session-a9672e82-602d-4e1e-8536-ece5f8a8371b · 2026-12-25 · 跑章选手未收到消息事件）
+- [1067] ch133《陆宛的后续》两轮返修收尾：8 硬病灶（H1-H8）+ H6/H7 二次裁决口径 + L21 残留与对话占比（52%→38%）全部落盘；终稿 发布稿\第133章 陆宛的后续.md = 6153B / MD5 b4106a2669cfcb007740107881e2d343 / 2026 字 / 81 行；run_chapter_check.py --chapter 133 十二块全 PASS（tone 纯叙述中位 15.0、对话段 38%）。W1「姑姑」口径与 W5 灯芯留门禁裁，git 未提交。（ch133 返修链收尾（本会话 2026-12-25））
+- [1068] 收到「旧稿仍需返修」类催办时，先回读当前文件 MD5 再动手：本次催办所指「旧稿」实为返修前的 ea63/ea631419 稿，当前文件已是返修后终稿 b4106a26（12 块全 PASS），无需重做；催办消息可能基于过时状态，回报时附当前 MD5 与自检结果，避免重复劳动。（催办续跑处理（本会话 2026-12-25））
+- [1069] 星云记忆的 MEMORY.md 是自动重生成的派生文件，会静默落后于注册表（data/pitfalls.jsonl，git 里被 .gitignore）：本次审计发现它停在 49 条而注册表已 56 条。规矩：派生文件与注册表不同步时以注册表为准，跑插件自带 scripts/autotrim.mjs 重生成；任何任务开工前先按关键词搜注册表再动手。（session-954d121d-9162-447c-99e3-402b87e9da0b）
