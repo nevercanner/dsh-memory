@@ -3,7 +3,7 @@
 > L4 原则层（MOIR 五层记忆适配）：只记新根因，同类合并；单条 = 病灶 → 改法。
 > 本文件由 scripts/autotrim.mjs 从 data/pitfalls.jsonl 自动生成，**勿手改**；新增坑走 nebula action=pitfall。
 
-> 共 49 条坑，生成于 2026-12-24。
+> 共 55 条坑，生成于 2026-12-25。
 
 ## dsh 升级 / 安装器
 
@@ -71,7 +71,6 @@
 
 - **上游仓库下线**：先 gh api 确认 404（连 org 也 404），merge-base --is-ancestor 判断能否纯 fast-forward → 能则推到 origin/main 再补 tag + Release（实例：limitlessprojects/Go-Hybrid 404 → nevercanner/Go-Hybrid 快进补发 v0.1.1；抢救副本 ssmurfgg04-gif/Go-Hybrid）
 - **gh release create 远端自动建 tag**：本地 git tag -a 失败（identity unknown）不影响；git fetch origin --tags 才看得到 → 报错用仓库级 git config user.name/email 修
-- **gh release upload 被代理阻断**：（uploads.github.com TLS 不通） → .tgz git add -f 提交进仓库，notes 给 raw.githubusercontent.com 链接
 - **opencode2dsh 跑测三坑**：EBADPLATFORM（wasm32 devDep） → --omit=dev；ERR_MODULE_NOT_FOUND @opencode2dsh/pi-ai-0.87（devDep 别名）→ 空目录装别名后拷进 packages/plugin/node_modules；测试要 lib/index.js → 先 build。处理完 npm test = 434 pass / 0 fail
 
 ## 2026-12-23 schedule 存储定位
@@ -82,7 +81,7 @@
 ## 2026-12-23 PTC 工具消失
 
 - **根因（registry-ptc 源码）**：run_code 是 PTC 唯一可直调工具，其余经 SDK 绑定 tools.<name>（PtcToolRegistry.bindingEntries 按 toolStep WeakMap 快照） → 本会话绑定实测只有 {cua, nebula}，schedule_* 注册在全局 ctx.tools 但没进本会话快照 → 直调 UNKNOWN_TOOL、会话级死锁，原地重启不重绑
-- **GitHub 检索在本沙箱不可达**：（三域名全 ECONNRESET，gh 未认证） → 检索命令留给用户在有认证终端跑
+- **GitHub 检索在本沙箱不可达（已失效）**：原记录「三域名全 ECONNRESET，gh 未认证」已失效：gh token 一直在 gh 自身配置里（gh auth status 显示未登录是探针误导），真正的阻断是缺 HTTPS_PROXY 继承——带 HTTPS_PROXY=http://127.0.0.1:31181 后 gh api /user 实证可达 → gh 的一切调用先带 HTTPS_PROXY=http://127.0.0.1:31181；认证探针用 gh api /user，不用 gh auth status
 
 ## 2026-12-23 会话重启重播（未解）
 
@@ -107,11 +106,28 @@
 ## 宿主 / 插件运行时
 
 - **Electron 宿主模块在 app.asar 内**：Electron 打包宿主（DeepSeek Harness.exe）的 node_modules 在 resources/app.asar/dsh/node_modules，普通 node 看不到归档内部，定位路径永远失败 → 判定宿主模块存在性用「路径含 .asar 且归档文件存在」，import 用 pathToFileURL(resolved).href；验证时用 ELECTRON_RUN_AS_NODE=1 重跑宿主 Electron
+- **注册表 NO_PROXY 不会热更新到已运行的宿主**：HKCU\Environment\NO_PROXY 只在 explorer.exe 启动时被新进程继承，已运行的宿主进程不重读注册表 → 删注册表值 + 每个宿主启动时由插件自行注入 process.env.NO_PROXY 并重装 undici dispatcher
 
-- **定位宿主模块别用「固定往上三层」**：`dirname(anchor)` 往上三层再拼 `node_modules` 只对 installAnchor（`<runtimeDir>/node_modules/@deepseek-ai/dsh/package.json`）成立。argv[1]（`.../app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/index.js`）会拼出 `node_modules/node_modules`（不存在）；profile 目录 `C:/Users/<user>/.dsh/profiles/desktop` 会拼出 `C:/Users/<user>/node_modules` —— **真实存在但完全无关的假命中**。正确口径：按路径里**最后一个** `node_modules` 段认模块根，没有该段就返回 undefined（dsh-vendor-bypass v0.1.7 的 `modulesRootFromPath`）。
+## 管线
 
-- **注册表 `NO_PROXY` 不会热更新到已运行的宿主**：`HKCU\Environment\NO_PROXY` 只在 explorer.exe 启动时被新进程继承，已运行的宿主进程不重读注册表 → 改注册表对现役宿主无效。可安全删除该值：dsh-vendor-bypass 在**每个宿主进程启动时**自行把 21 个厂商域写进 `process.env.NO_PROXY` 并重装 undici dispatcher，注册表值只是冗余保险（备份见 `D:/桌面/_audit/repos/dsh-vendor-bypass/.local/registry-NO_PROXY.backup.txt`）。
+- **跨章开写顺序**：门禁判词缺机器可读行+判词md5≠现场md5，前置闸门卡住晋级；我却先派下一章第②棒与再下一章第①棒，等于未晋级就开写 → 门禁PASS后先补结论行+现场md5并跑--promote晋级，再开下一章第①棒；不得并行开章
 
-- **判断「厂商 API 是否真直连」要看连接对端，不能只看请求成功**：经代理与直连都返回 401/404，状态码一模一样。判定口径二选一：宿主内用 `@deepseek-ai/dsh-http-proxy` 的 `proxyRouteFor(new URL(u))` 看 `proxied` 布尔（厂商域 false、GitHub/npm 等对照域 true）；或抓 socket `remoteAddress`（直连 api.deepseek.com = 公网 IPv6 `240e:90:2011:0:44::18`，走代理 = `127.0.0.1:31181`）。最强证据是**黑洞代理实验**：把 `HTTP_PROXY/HTTPS_PROXY` 指到 `127.0.0.1:9`（必然失败），全新宿主仍能 `loaded 2 model(s)` 且 netstat 无一条连向 `:9`。
+## 文件编辑
 
-- **插件 apply 的 info 日志不落 stdout/stderr**：宿主插件 logger 另有落点，`C:/Users/HUAWEI/.dsh/logs` 里也搜不到 vendor-bypass/直连 字样 → 「日志里没看到直连提示」**不能**当插件未生效的证据，判定改用 `dev_plugin_status`（entry 是否 active）+ 宿主内路由/fetch 取证。
+- **split(/\r?\n/)+join("\n") 静默改写全文件行尾**：用 split(/\r?\n/) 读入再 join("\n") 写出，把整文件 CRLF 静默转成 LF（66405B→65605B），违反"只改指定行"。 → 编辑前探测行尾（split 后 join 用同一 sep）；改完统计 \r\n 数量与改前一致；L3 类 CRLF 文件绝不 split(/\r?\n/)+join("\n")。
+
+## 门禁
+
+- **门禁判词：canon 与角色卡互斥时的归属裁决**：正文同时违反 canon 与角色卡时，笼统判「正文错」会把规划侧冲突甩给写手，返修后仍过不了。 → 先分清责任层：canon 与角色卡互斥→判规划侧待裁并给二选一；正文与 canon 互斥→判正文返修。
+
+## 禹图·归墟 loop 管线
+
+- **PREWRITE 双区并行写入互相整文件覆盖**：幕纲规划整文件重写 PREWRITE 时把角色规划已落盘的 B/C 区整段覆盖丢失（ch133/ch134 两度发生） → 双区写入前先回读对方签字区；角色区一律 append-only 追加在末行之后，不整文件重写
+
+## 会话总线 / 门禁
+
+- **归档会话的 blocked 假成功**：live/idle 会话仍可能在 workspaceRegistry.archivedSessionIds；inbox 照收，archived-session-gate 在 agent/pre-step reject 使 turn blocked 不请求模型，总线仍回报 steered/queued → dsh-session-send v0.5.4：投递前按 lineage 检查归档并 unarchiveSession，回执写明自动解档；无解档 API 时如实提示会 blocked
+
+## gh / GitHub 凭据
+
+- **gh CLI 代理双轨（api 走代理 / uploads 直连）**：gh 对 api.github.com 与 uploads.github.com 的代理行为相反：api 调用必须带 HTTPS_PROXY=http://127.0.0.1:31181（直连 ETIMEDOUT）；uploads.github.com 资产上传必须直连（带 proxy env 报 "server gave HTTP response to HTTPS client"）。另：gh auth status 不是有效认证探针（gh token 在 gh 自身配置里，直接 gh api /user 即可验证） → gh api/repo create/release create 用 HTTPS_PROXY=http://127.0.0.1:31181；gh release upload 直连（不带任何 proxy env，实证成功）；上传仍失败时的兜底：.tgz git add -f 提交进仓库，notes 给 raw.githubusercontent.com 链接（旧法保留）
